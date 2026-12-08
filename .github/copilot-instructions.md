@@ -1,0 +1,1 @@
+Usa [AGENTS.md](../AGENTS.md) como guía del repositorio. Allí están las instrucciones sobre el entorno Conda `retobanxico`, la biblioteca Python, los datos y la publicación de figuras. Para reproducir un problema, consulta la [guía de mantenimiento](../docs/mantenimiento.md).

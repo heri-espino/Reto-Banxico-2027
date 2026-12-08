@@ -7,7 +7,7 @@ Trabaja de preferencia en el [entorno Conda `retobanxico`](README.md#entorno-de-
 1. Mantén un identificador por figura. Usa nombres descriptivos en minúsculas como `g001_pib_mundial` y añade una letra para paneles de una misma figura, como `g023a` y `g023b`.
 2. Coloca la lógica en `src/retobanxico/graficas/`. Expón `crear(datos)` con un diccionario de nombres a objetos `matplotlib.figure.Figure`. Si el módulo produce varias salidas, declara sus nombres en `SALIDAS`.
 3. Mantén la lectura y transformación de series reutilizable en `extraccion_datos/` y los ajustes econométricos en `modelos/`. En un cuaderno importa esas funciones con `from retobanxico…`. Incluye la procedencia, frecuencia, unidad y fecha de corte de las series nuevas en el directorio de datos correspondiente.
-4. Ejecuta `python -m retobanxico.graficas <id>`. Abre el PDF y el SVG y verifica escalas, leyendas y rango temporal. Actualiza el [catálogo](graficas/README.md) y versiona los dos formatos junto con el código que los genera.
+4. Ejecuta `python -m retobanxico.graficas <id>`. Abre el PDF y el SVG y verifica escalas, leyendas y rango temporal. Actualiza el [catálogo](graficas/README.md) y versiona los dos formatos junto con el código que los genera. Si agregas una figura de 2024 o cambias los CSV que consume, actualiza el [índice de insumos](datos/insumos_graficas_2024.csv).
 
 ## Verificación
 

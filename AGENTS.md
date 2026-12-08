@@ -8,8 +8,10 @@ El repositorio prepara el trabajo del Reto Banxico 2027 y conserva la edición 2
 | --- | --- |
 | La estructura del paquete o sus interfaces | [Arquitectura de retobanxico](docs/arquitectura.md) |
 | Una figura existente | [Catálogo de gráficas](graficas/README.md), que enlaza cada figura con su módulo Python y sus exportaciones |
+| Los datos que alimentan una figura | [Índice de insumos por figura](datos/insumos_graficas_2024.csv) |
 | Una serie o un archivo histórico | [Guía de datos](datos/README.md) e [inventario de 2024](archivo/2024/inventario.csv) |
 | Un cuaderno | [Cuadernos de ejemplo](notebooks/README.md) |
+| Diagnosticar un cambio en datos, modelos o gráficas | [Guía de mantenimiento](docs/mantenimiento.md) |
 | Un cambio que se publicará en Git | [Guía de contribución](CONTRIBUTING.md) |
 
 ## Entorno de trabajo

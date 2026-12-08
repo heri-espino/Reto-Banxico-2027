@@ -2,7 +2,7 @@
 
 Descarga la columna **SVG** para insertar en Word o **PDF** para LaTeX. Los archivos se pueden usar directamente desde GitHub. Los PNG y JPEG originales están en [`raster/2024/`](raster/2024/).
 
-Los identificadores siguen el [cuaderno consolidado](../archivo/2024/codigo/consolidado/catalogo_graficas_2024.ipynb). Los paneles tienen sufijos como `g013a` y `g013b`. Desde `g061` se incluyen figuras del ensayo. Consulta el [inventario](../archivo/2024/inventario.csv) para encontrar una versión histórica por su nombre anterior.
+Los identificadores siguen el [cuaderno consolidado](../archivo/2024/codigo/consolidado/catalogo_graficas_2024.ipynb). Los paneles tienen sufijos como `g013a` y `g013b`. Desde `g061` se incluyen figuras del ensayo. Para encontrar los CSV de una figura, consulta el [índice de insumos](../datos/insumos_graficas_2024.csv). Para encontrar una versión histórica por su nombre anterior, consulta el [inventario](../archivo/2024/inventario.csv).
 
 ```latex
 \includegraphics[width=\linewidth]{graficas/pdf/g001_pib_mundial.pdf}
