@@ -1,0 +1,17 @@
+.DS_Store
+/.migracion-local/
+.Rhistory
+.RData
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+build/
+dist/
+.ruff_cache/
+.pytest_cache/
+.coverage
+.env
+.env.*
+~$*

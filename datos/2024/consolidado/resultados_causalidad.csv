@@ -1,0 +1,13 @@
+Causa,Efecto,Conclusion
+Inflación,TIIE,{'Conclusion': 'Se puede rechazar la hipótesis nula de no causalidad (p-value < 0.05)'}
+IGAE,TIIE,{'Conclusion': 'No se puede rechazar la hipótesis nula de no causalidad (p-value >= 0.05)'}
+Expectativas,TIIE,{'Conclusion': 'No se puede rechazar la hipótesis nula de no causalidad (p-value >= 0.05)'}
+TIIE,Inflación,{'Conclusion': 'No se puede rechazar la hipótesis nula de no causalidad (p-value >= 0.05)'}
+IGAE,Inflación,{'Conclusion': 'Se puede rechazar la hipótesis nula de no causalidad (p-value < 0.05)'}
+Expectativas,Inflación,{'Conclusion': 'No se puede rechazar la hipótesis nula de no causalidad (p-value >= 0.05)'}
+TIIE,IGAE,{'Conclusion': 'No se puede rechazar la hipótesis nula de no causalidad (p-value >= 0.05)'}
+Inflación,IGAE,{'Conclusion': 'No se puede rechazar la hipótesis nula de no causalidad (p-value >= 0.05)'}
+Expectativas,IGAE,{'Conclusion': 'No se puede rechazar la hipótesis nula de no causalidad (p-value >= 0.05)'}
+TIIE,Expectativas,{'Conclusion': 'No se puede rechazar la hipótesis nula de no causalidad (p-value >= 0.05)'}
+Inflación,Expectativas,{'Conclusion': 'No se puede rechazar la hipótesis nula de no causalidad (p-value >= 0.05)'}
+IGAE,Expectativas,{'Conclusion': 'No se puede rechazar la hipótesis nula de no causalidad (p-value >= 0.05)'}
