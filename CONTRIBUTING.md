@@ -1,6 +1,6 @@
 # Contribuir
 
-Instala el paquete en modo editable con `python -m pip install -e '.[verificacion]'`. Para usar JupyterLab instala también el extra `notebooks`.
+Trabaja de preferencia en el [entorno Conda `retobanxico`](README.md#entorno-de-trabajo). El entorno instala el paquete en modo editable. Importa las funciones de la biblioteca desde los cuadernos y conserva la lógica reutilizable en `src/retobanxico/`. [Arquitectura del paquete](docs/arquitectura.md)
 
 ## Figuras
 
@@ -13,7 +13,7 @@ Instala el paquete en modo editable con `python -m pip install -e '.[verificacio
 
 ```bash
 ruff check src tests
-python -m unittest discover -s tests -v
+MPLBACKEND=Agg python -m unittest discover -s tests -v
 ```
 
 GitHub Actions ejecuta las mismas comprobaciones. La prueba de reproducción exporta a una carpeta temporal y comprueba que el catálogo y los archivos publicados tengan las mismas entradas.

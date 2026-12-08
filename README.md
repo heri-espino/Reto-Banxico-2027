@@ -18,14 +18,29 @@ El [catálogo de gráficas](graficas/README.md) enlaza cada figura con su códig
 | [`src/retobanxico/`](src/retobanxico/) | Paquete Python con gráficas, modelos y lectura de datos |
 | [`notebooks/`](notebooks/) | Cuadernos que importan el paquete para explorar figuras y modelos |
 | [`archivo/2024/`](archivo/2024/) | Código histórico e inventario de rutas y archivos de 2024 |
+| [`docs/`](docs/) | Arquitectura del paquete y puntos de entrada al código |
 | [`.github/`](.github/) | Verificación automática y plantillas para colaborar |
+
+Para trabajar con un agente, empieza por [AGENTS.md](AGENTS.md). La [guía de arquitectura](docs/arquitectura.md) explica cómo encajan la lectura de datos, los modelos, las gráficas y los cuadernos.
+
+## Entorno de trabajo
+
+El entorno preferido es Conda `retobanxico` con Python 3.13. Ejecuta estos comandos desde la raíz del repositorio.
+
+```bash
+conda env create --file environment.yml
+conda activate retobanxico
+```
+
+[`environment.yml`](environment.yml) instala el paquete en modo editable, JupyterLab y las herramientas de verificación. Para actualizar un entorno que ya existe, usa `conda env update --file environment.yml`.
+
+Si ya tienes otro entorno de Python 3.13, puedes instalar el mismo paquete y sus extras con `python -m pip install -e '.[notebooks,verificacion]'`.
 
 ## Reproducir las figuras
 
-Usa Python 3.13 y ejecuta estos comandos desde la raíz del repositorio.
+Con el entorno activo, ejecuta las órdenes desde la raíz.
 
 ```bash
-python -m pip install -e .
 python -m retobanxico.graficas --listar
 python -m retobanxico.graficas g001 g023b
 python -m retobanxico.graficas
@@ -33,6 +48,6 @@ python -m retobanxico.graficas
 
 La última orden reconstruye el catálogo completo con los CSV incluidos. La salida predeterminada es `graficas/pdf/` y `graficas/svg/`. Usa `--salida` para escribir en otro directorio y `--formato png` para obtener una copia PNG.
 
-Para trabajar en Jupyter, instala `python -m pip install -e '.[notebooks]'` y abre [los cuadernos](notebooks/) desde ese mismo entorno.
+Para trabajar en Jupyter, ejecuta `jupyter lab` en el mismo entorno y abre [los cuadernos](notebooks/).
 
 Consulta [CONTRIBUTING.md](CONTRIBUTING.md) para incorporar gráficas y mantener actualizados sus archivos publicados.
