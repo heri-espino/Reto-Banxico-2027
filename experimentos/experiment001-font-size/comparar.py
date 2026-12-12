@@ -112,7 +112,8 @@ def pdf_check(file, size):
         assert found, "No se encontró el párrafo de control PDF"
         assert all(abs(s["size"] - size) < .20 and "Poppins" in s["font"] for s in found), found
         text = " ".join(p.get_text() for p in pdf)
-        assert "10.75%" in text and "11.00%" in text, "Texto de control incompleto"
+        compact = re.sub(r"\s+", "", text)
+        assert "10.75%" in compact and "11.00%" in compact, "Texto de control incompleto: " + repr(text[-3500:])
         return len(pdf), round(found[0]["size"], 3)
 
 
@@ -155,6 +156,9 @@ def main(quarto):
             configure(work, size)
             word = render(quarto, work, "docx")
             pdf = render(quarto, work, "pdf")
+            # Conservar salidas incluso si falla una validación posterior.
+            shutil.copy2(word, OUT / f"poppins-{size:02}pt.docx")
+            shutil.copy2(pdf, OUT / f"poppins-{size:02}pt.pdf")
             svg = word_check(word, size)
             pages, measured = pdf_check(pdf, size)
             row = {"body_pt": size, "pdf_pages": pages, "pdf_measured_pt": measured,
