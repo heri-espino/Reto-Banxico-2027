@@ -1,38 +1,28 @@
-"""Configuration and constants for the INEGI Indicadores API 2.0 client."""
+"""Configuration and constants for Banxico's SIE API v1."""
 
 import os
+from pathlib import Path
 
 from dotenv import load_dotenv
 
-load_dotenv()
+# Banxico's token lives in its own banxico.env (separate from INEGI_API_TOKEN's .env).
+load_dotenv(Path(__file__).resolve().parent.parent.parent / "banxico.env")
 
-BASE_URL = "https://www.inegi.org.mx/app/api/indicadores/desarrolladores/jsonxml"
-
-DEFAULT_LANGUAGE = "es"
-DEFAULT_BANK = "BISE"  # Banco de Indicadores (not "BIE-BISE" - that combined form 404s)
-DEFAULT_API_VERSION = "2.0"
-DEFAULT_REGION = "00"  # 00 = Nacional
-DEFAULT_MOST_RECENT = "false"  # DatoMasReciente path segment required by the INDICATOR method
-
-# Poblacion total (national, annual) - stable, always-populated series used as
-# a lightweight probe to verify connectivity/token validity. Verified live
-# against the API; do not swap for an indicator code that hasn't been
-# confirmed the same way (INEGI's numeric codes cannot be guessed reliably).
-PING_INDICATOR = "1002000001"
+BASE_URL = "https://www.banxico.org.mx/SieAPIRest/service/v1/series"
 
 DEFAULT_TIMEOUT = 15  # seconds
 
 
 def get_token() -> str:
-    """Reads the INEGI API token from the INEGI_API_TOKEN environment variable.
+    """Reads the Banxico API token from the BANXICO_API_TOKEN environment variable.
 
     Raises:
         RuntimeError: if the token is not set.
     """
-    token = os.getenv("INEGI_API_TOKEN")
+    token = os.getenv("BANXICO_API_TOKEN")
     if not token:
         raise RuntimeError(
-            "INEGI_API_TOKEN is not set. Create a .env file (see .env.example) "
-            "or export the variable in your shell."
+            "BANXICO_API_TOKEN is not set. Add it to banxico.env "
+            "(get a free token at https://www.banxico.org.mx/SieAPIRest/service/v1/token)."
         )
     return token
