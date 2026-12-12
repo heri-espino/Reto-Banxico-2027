@@ -14,7 +14,7 @@
       {
         "page": 1,
         "column": 2,
-        "rule_y": 690.22,
+        "rule_y": 690.23,
         "last_note_y": 733.42,
         "bottom_target_y": 730.8,
         "distance_to_bottom_pt": -2.62
@@ -316,7 +316,7 @@
   "svg_minimum": 63,
   "bytes": {
     ".markdown": 52292,
-    ".docx": 1765319,
-    ".pdf": 1621142
+    ".docx": 1765111,
+    ".pdf": 1629279
   }
 }

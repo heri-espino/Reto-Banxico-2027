@@ -277,10 +277,24 @@ z
       </g>
      </g>
     </g>
+    <g id="xtick_6">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m9abc8f66b9" x="31.915156" y="343.17" style="stroke: #000000; stroke-width: 0.75"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#m9abc8f66b9" x="589.915156" y="343.17" style="stroke: #000000; stroke-width: 0.75"/>
+      </g>
+     </g>
+    </g>
    </g>
    <g id="matplotlib.axis_2">
     <g id="ytick_1">
-     <g id="line2d_6">
+     <g id="line2d_8">
       <defs>
        <path id="m3d4a38cf54" d="M 0 0 
 L -3 0 
@@ -321,7 +335,7 @@ z
      </g>
     </g>
     <g id="ytick_2">
-     <g id="line2d_7">
+     <g id="line2d_9">
       <g>
        <use xlink:href="#m3d4a38cf54" x="31.915156" y="295.65" style="stroke: #000000; stroke-width: 0.75"/>
       </g>
@@ -337,7 +351,7 @@ z
      </g>
     </g>
     <g id="ytick_3">
-     <g id="line2d_8">
+     <g id="line2d_10">
       <g>
        <use xlink:href="#m3d4a38cf54" x="31.915156" y="248.13" style="stroke: #000000; stroke-width: 0.75"/>
       </g>
@@ -353,7 +367,7 @@ z
      </g>
     </g>
     <g id="ytick_4">
-     <g id="line2d_9">
+     <g id="line2d_11">
       <g>
        <use xlink:href="#m3d4a38cf54" x="31.915156" y="200.61" style="stroke: #000000; stroke-width: 0.75"/>
       </g>
@@ -369,7 +383,7 @@ z
      </g>
     </g>
     <g id="ytick_5">
-     <g id="line2d_10">
+     <g id="line2d_12">
       <g>
        <use xlink:href="#m3d4a38cf54" x="31.915156" y="153.09" style="stroke: #000000; stroke-width: 0.75"/>
       </g>
@@ -384,7 +398,7 @@ z
      </g>
     </g>
     <g id="ytick_6">
-     <g id="line2d_11">
+     <g id="line2d_13">
       <g>
        <use xlink:href="#m3d4a38cf54" x="31.915156" y="105.57" style="stroke: #000000; stroke-width: 0.75"/>
       </g>
@@ -399,7 +413,7 @@ z
      </g>
     </g>
     <g id="ytick_7">
-     <g id="line2d_12">
+     <g id="line2d_14">
       <g>
        <use xlink:href="#m3d4a38cf54" x="31.915156" y="58.05" style="stroke: #000000; stroke-width: 0.75"/>
       </g>
@@ -414,7 +428,7 @@ z
      </g>
     </g>
     <g id="ytick_8">
-     <g id="line2d_13">
+     <g id="line2d_15">
       <g>
        <use xlink:href="#m3d4a38cf54" x="31.915156" y="10.53" style="stroke: #000000; stroke-width: 0.75"/>
       </g>
@@ -429,7 +443,7 @@ z
      </g>
     </g>
    </g>
-   <g id="line2d_14">
+   <g id="line2d_16">
     <path d="M 31.915156 285.827616 
 L 33.080083 281.700504 
 L 34.24501 278.359848 
@@ -810,7 +824,7 @@ L 589.915156 272.457864
 L 589.915156 272.457864 
 " clip-path="url(#p7dbf7339b3)" style="fill: none; stroke: #ff0000; stroke-width: 1.6; stroke-linecap: square"/>
    </g>
-   <g id="line2d_15">
+   <g id="line2d_17">
     <path d="M 31.915156 153.09 
 L 589.915156 153.09 
 " clip-path="url(#p7dbf7339b3)" style="fill: none; stroke: #000000; stroke-width: 0.5; stroke-linecap: square"/>

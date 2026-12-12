@@ -1,7 +1,7 @@
 {
   "docx_footnote_position": "pageBottom",
   "pdf_footnote_audit": {
-    "blocks_checked": 31,
+    "blocks_checked": 32,
     "blocks": [
       {
         "page": 1,
@@ -188,9 +188,17 @@
         "distance_to_bottom_pt": -3.15
       },
       {
+        "page": 41,
+        "column": 1,
+        "rule_y": 703.54,
+        "last_note_y": 719.55,
+        "bottom_target_y": 716.4,
+        "distance_to_bottom_pt": -3.15
+      },
+      {
         "page": 42,
         "column": 1,
-        "rule_y": 690.07,
+        "rule_y": 703.43,
         "last_note_y": 719.53,
         "bottom_target_y": 716.4,
         "distance_to_bottom_pt": -3.13
@@ -485,7 +493,7 @@
     }
   ],
   "bytes": {
-    ".docx": 1764074,
-    ".pdf": 1634110
+    ".docx": 1763883,
+    ".pdf": 1642324
   }
 }

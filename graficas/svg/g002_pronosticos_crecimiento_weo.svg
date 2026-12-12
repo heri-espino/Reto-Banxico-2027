@@ -960,6 +960,20 @@ z
       </g>
      </g>
     </g>
+    <g id="xtick_6">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m9abc8f66b9" x="19.361563" y="454.05" style="stroke: #000000; stroke-width: 0.75"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#m9abc8f66b9" x="577.361562" y="454.05" style="stroke: #000000; stroke-width: 0.75"/>
+      </g>
+     </g>
+    </g>
     <g id="text_6">
      <!--   -->
      <g transform="translate(297.026406 491.282) scale(0.1 -0.1)">
@@ -969,7 +983,7 @@ z
    </g>
    <g id="matplotlib.axis_2">
     <g id="ytick_1">
-     <g id="line2d_6">
+     <g id="line2d_8">
       <defs>
        <path id="m3d4a38cf54" d="M 0 0 
 L -3 0 
@@ -987,7 +1001,7 @@ L -3 0
      </g>
     </g>
     <g id="ytick_2">
-     <g id="line2d_7">
+     <g id="line2d_9">
       <g>
        <use xlink:href="#m3d4a38cf54" x="19.361563" y="365.346" style="stroke: #000000; stroke-width: 0.75"/>
       </g>
@@ -1000,7 +1014,7 @@ L -3 0
      </g>
     </g>
     <g id="ytick_3">
-     <g id="line2d_8">
+     <g id="line2d_10">
       <g>
        <use xlink:href="#m3d4a38cf54" x="19.361563" y="276.642" style="stroke: #000000; stroke-width: 0.75"/>
       </g>
@@ -1013,7 +1027,7 @@ L -3 0
      </g>
     </g>
     <g id="ytick_4">
-     <g id="line2d_9">
+     <g id="line2d_11">
       <g>
        <use xlink:href="#m3d4a38cf54" x="19.361563" y="187.938" style="stroke: #000000; stroke-width: 0.75"/>
       </g>
@@ -1026,7 +1040,7 @@ L -3 0
      </g>
     </g>
     <g id="ytick_5">
-     <g id="line2d_10">
+     <g id="line2d_12">
       <g>
        <use xlink:href="#m3d4a38cf54" x="19.361563" y="99.234" style="stroke: #000000; stroke-width: 0.75"/>
       </g>
@@ -1039,7 +1053,7 @@ L -3 0
      </g>
     </g>
     <g id="ytick_6">
-     <g id="line2d_11">
+     <g id="line2d_13">
       <g>
        <use xlink:href="#m3d4a38cf54" x="19.361563" y="10.53" style="stroke: #000000; stroke-width: 0.75"/>
       </g>
@@ -1052,7 +1066,7 @@ L -3 0
      </g>
     </g>
    </g>
-   <g id="line2d_12">
+   <g id="line2d_14">
     <path d="M 19.361563 454.05 
 L 577.361562 454.05 
 " clip-path="url(#p3978f22b22)" style="fill: none; stroke: #000000; stroke-opacity: 0.5; stroke-width: 1.25; stroke-linecap: square"/>
