@@ -28,31 +28,27 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: ${{ inputs.regenerar == true && github.ref == 'refs/heads/feat/banxico-figure-style' }}
-      - uses: conda-incubator/setup-miniconda@v3
-        with:
-          miniforge-version: latest
-          activate-environment: retobanxico
-          environment-file: environment.yml
-          auto-activate-base: false
+      - name: Reutilizar Conda o instalar Miniforge aislado
+        run: ./.github/scripts/bootstrap-windows.ps1
       - name: Instalar fuentes y verificar entorno
         run: |
-          conda run -n retobanxico python -m retobanxico.graficas.fuentes
+          & $env:RETO_CONDA_EXE run -n retobanxico python -m retobanxico.graficas.fuentes
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          conda run -n retobanxico python -m pip check
+          & $env:RETO_CONDA_EXE run -n retobanxico python -m pip check
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          conda run -n retobanxico python -m retobanxico.graficas --listar
+          & $env:RETO_CONDA_EXE run -n retobanxico python -m retobanxico.graficas --listar
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Verificar código y catálogo
         if: inputs.regenerar == true
         run: |
-          conda run -n retobanxico ruff check src tests
+          & $env:RETO_CONDA_EXE run -n retobanxico ruff check src tests
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          conda run -n retobanxico python -m unittest discover -s tests -v
+          & $env:RETO_CONDA_EXE run -n retobanxico python -m unittest discover -s tests -v
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Regenerar PDF y SVG
         if: inputs.regenerar == true
         run: |
-          conda run -n retobanxico python -m retobanxico.graficas
+          & $env:RETO_CONDA_EXE run -n retobanxico python -m retobanxico.graficas
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - uses: actions/upload-artifact@v4
         if: inputs.regenerar == true

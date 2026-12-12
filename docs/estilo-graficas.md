@@ -10,7 +10,7 @@ Referencia: Banco de México, Informe Trimestral enero–marzo de 2026, gráfica
 
 ## Bootstrap y reproducción
 
-El workflow dedicado de Windows usa las etiquetas self-hosted, Windows, X64, reto-banxico. Instala o actualiza Conda y el paquete editable, registra Poppins y comprueba el entorno. El workflow de regeneración llama al bootstrap y ejecuta pruebas antes de regenerar las figuras publicadas. No se ejecuta para pull requests externos. Las salidas se publican como artefacto de Actions y se versionan en la rama de trabajo cuando se habilita la publicación. El runner se selecciona por etiquetas, no por el nombre de la máquina.
+El workflow dedicado de Windows usa las etiquetas self-hosted, Windows, X64, reto-banxico. Busca una instalación funcional de Conda existente y crea o actualiza únicamente el entorno `retobanxico`. Si no existe Conda, instala Miniforge en un prefijo aislado bajo `LOCALAPPDATA`, con versión fija y SHA256 verificado. No modifica base, perfiles ni otros entornos. Registra Poppins y comprueba el entorno. El workflow de regeneración llama al bootstrap y ejecuta pruebas antes de regenerar las figuras publicadas. No se ejecuta para pull requests externos. Las salidas se publican como artefacto de Actions y se versionan en la rama de trabajo cuando se habilita la publicación. El runner se selecciona por etiquetas, no por el nombre de la máquina.
 
 Localmente:
 
@@ -24,3 +24,7 @@ python -m retobanxico.graficas
 ```
 
 Revisar visualmente cada salida antes de aprobar el PR, en especial leyendas extensas, ejes dobles, fechas parciales, barras, rupturas de eje y paneles de modelos. La equivalencia estilística con el informe es aproximada, no una reproducción exacta de la composición tipográfica ni un cambio de metodología.
+
+### Incidencia del primer bootstrap
+
+La ejecución [48917089186](https://github.com/heri-espino/Reto-Banxico-2027/actions/runs/48917089186) falló con código 2 al intentar instalar Miniforge en un directorio `miniconda3` no vacío. La CI Linux pasó. Se reemplazó el instalador incondicional por `.github/scripts/bootstrap-windows.ps1`, que reutiliza Conda cuando existe y evita sobrescribir instalaciones previas. El nuevo flujo debe superar las pruebas de Windows antes de publicar las exportaciones.
