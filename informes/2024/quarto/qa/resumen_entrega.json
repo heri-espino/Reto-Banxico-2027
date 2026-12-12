@@ -1,4 +1,259 @@
 {
+  "docx_footnote_position": "pageBottom",
+  "pdf_footnote_audit": {
+    "blocks_checked": 31,
+    "blocks": [
+      {
+        "page": 1,
+        "column": 1,
+        "rule_y": 679.08,
+        "last_note_y": 719.55,
+        "bottom_target_y": 716.4,
+        "distance_to_bottom_pt": -3.15
+      },
+      {
+        "page": 2,
+        "column": 1,
+        "rule_y": 679.1,
+        "last_note_y": 719.53,
+        "bottom_target_y": 716.4,
+        "distance_to_bottom_pt": -3.13
+      },
+      {
+        "page": 6,
+        "column": 1,
+        "rule_y": 657.05,
+        "last_note_y": 719.54,
+        "bottom_target_y": 716.4,
+        "distance_to_bottom_pt": -3.14
+      },
+      {
+        "page": 7,
+        "column": 1,
+        "rule_y": 703.55,
+        "last_note_y": 719.55,
+        "bottom_target_y": 716.4,
+        "distance_to_bottom_pt": -3.15
+      },
+      {
+        "page": 8,
+        "column": 1,
+        "rule_y": 665.55,
+        "last_note_y": 719.54,
+        "bottom_target_y": 716.4,
+        "distance_to_bottom_pt": -3.14
+      },
+      {
+        "page": 10,
+        "column": 1,
+        "rule_y": 641.25,
+        "last_note_y": 719.55,
+        "bottom_target_y": 716.4,
+        "distance_to_bottom_pt": -3.15
+      },
+      {
+        "page": 11,
+        "column": 1,
+        "rule_y": 668.06,
+        "last_note_y": 719.54,
+        "bottom_target_y": 716.4,
+        "distance_to_bottom_pt": -3.14
+      },
+      {
+        "page": 12,
+        "column": 1,
+        "rule_y": 703.54,
+        "last_note_y": 719.55,
+        "bottom_target_y": 716.4,
+        "distance_to_bottom_pt": -3.15
+      },
+      {
+        "page": 13,
+        "column": 1,
+        "rule_y": 669.76,
+        "last_note_y": 719.54,
+        "bottom_target_y": 716.4,
+        "distance_to_bottom_pt": -3.14
+      },
+      {
+        "page": 14,
+        "column": 1,
+        "rule_y": 703.45,
+        "last_note_y": 719.55,
+        "bottom_target_y": 716.4,
+        "distance_to_bottom_pt": -3.15
+      },
+      {
+        "page": 17,
+        "column": 1,
+        "rule_y": 578.69,
+        "last_note_y": 719.53,
+        "bottom_target_y": 716.4,
+        "distance_to_bottom_pt": -3.13
+      },
+      {
+        "page": 18,
+        "column": 1,
+        "rule_y": 692.43,
+        "last_note_y": 719.53,
+        "bottom_target_y": 716.4,
+        "distance_to_bottom_pt": -3.13
+      },
+      {
+        "page": 19,
+        "column": 1,
+        "rule_y": 692.45,
+        "last_note_y": 719.54,
+        "bottom_target_y": 716.4,
+        "distance_to_bottom_pt": -3.14
+      },
+      {
+        "page": 20,
+        "column": 1,
+        "rule_y": 656.99,
+        "last_note_y": 719.55,
+        "bottom_target_y": 716.4,
+        "distance_to_bottom_pt": -3.15
+      },
+      {
+        "page": 23,
+        "column": 1,
+        "rule_y": 654.53,
+        "last_note_y": 719.55,
+        "bottom_target_y": 716.4,
+        "distance_to_bottom_pt": -3.15
+      },
+      {
+        "page": 24,
+        "column": 1,
+        "rule_y": 706.76,
+        "last_note_y": 719.55,
+        "bottom_target_y": 716.4,
+        "distance_to_bottom_pt": -3.15
+      },
+      {
+        "page": 25,
+        "column": 1,
+        "rule_y": 703.44,
+        "last_note_y": 719.54,
+        "bottom_target_y": 716.4,
+        "distance_to_bottom_pt": -3.14
+      },
+      {
+        "page": 26,
+        "column": 1,
+        "rule_y": 703.45,
+        "last_note_y": 719.55,
+        "bottom_target_y": 716.4,
+        "distance_to_bottom_pt": -3.15
+      },
+      {
+        "page": 27,
+        "column": 1,
+        "rule_y": 703.44,
+        "last_note_y": 719.55,
+        "bottom_target_y": 716.4,
+        "distance_to_bottom_pt": -3.15
+      },
+      {
+        "page": 34,
+        "column": 1,
+        "rule_y": 703.44,
+        "last_note_y": 719.54,
+        "bottom_target_y": 716.4,
+        "distance_to_bottom_pt": -3.14
+      },
+      {
+        "page": 36,
+        "column": 1,
+        "rule_y": 703.45,
+        "last_note_y": 719.55,
+        "bottom_target_y": 716.4,
+        "distance_to_bottom_pt": -3.15
+      },
+      {
+        "page": 37,
+        "column": 1,
+        "rule_y": 692.44,
+        "last_note_y": 719.54,
+        "bottom_target_y": 716.4,
+        "distance_to_bottom_pt": -3.14
+      },
+      {
+        "page": 40,
+        "column": 1,
+        "rule_y": 703.47,
+        "last_note_y": 719.55,
+        "bottom_target_y": 716.4,
+        "distance_to_bottom_pt": -3.15
+      },
+      {
+        "page": 42,
+        "column": 1,
+        "rule_y": 690.07,
+        "last_note_y": 719.53,
+        "bottom_target_y": 716.4,
+        "distance_to_bottom_pt": -3.13
+      },
+      {
+        "page": 46,
+        "column": 1,
+        "rule_y": 670.44,
+        "last_note_y": 719.54,
+        "bottom_target_y": 716.4,
+        "distance_to_bottom_pt": -3.14
+      },
+      {
+        "page": 47,
+        "column": 1,
+        "rule_y": 703.57,
+        "last_note_y": 719.54,
+        "bottom_target_y": 716.4,
+        "distance_to_bottom_pt": -3.14
+      },
+      {
+        "page": 48,
+        "column": 1,
+        "rule_y": 692.52,
+        "last_note_y": 719.53,
+        "bottom_target_y": 716.4,
+        "distance_to_bottom_pt": -3.13
+      },
+      {
+        "page": 49,
+        "column": 1,
+        "rule_y": 690.08,
+        "last_note_y": 719.55,
+        "bottom_target_y": 716.4,
+        "distance_to_bottom_pt": -3.15
+      },
+      {
+        "page": 50,
+        "column": 1,
+        "rule_y": 684.72,
+        "last_note_y": 719.54,
+        "bottom_target_y": 716.4,
+        "distance_to_bottom_pt": -3.14
+      },
+      {
+        "page": 52,
+        "column": 1,
+        "rule_y": 663.18,
+        "last_note_y": 719.55,
+        "bottom_target_y": 716.4,
+        "distance_to_bottom_pt": -3.15
+      },
+      {
+        "page": 54,
+        "column": 1,
+        "rule_y": 645.96,
+        "last_note_y": 719.52,
+        "bottom_target_y": 716.4,
+        "distance_to_bottom_pt": -3.12
+      }
+    ],
+    "max_distance_to_bottom_pt": -3.12
+  },
   "edition": "entrega",
   "pdf_pages": 54,
   "pdf_body_pt": 12.0,
@@ -230,7 +485,7 @@
     }
   ],
   "bytes": {
-    ".docx": 1764032,
-    ".pdf": 1634098
+    ".docx": 1764074,
+    ".pdf": 1634110
   }
 }
