@@ -1,0 +1,80 @@
+name: Experiment001 - Comparar tamaños Poppins
+on:
+  push:
+    branches: [feat/banxico-figure-style]
+    paths:
+      - 'experimentos/experiment001-font-size/comparar.py'
+      - '.github/workflows/experiment001-font-size.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: estilo-banxico-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  comparar:
+    if: github.repository == 'heri-espino/Reto-Banxico-2027' && github.ref == 'refs/heads/feat/banxico-figure-style'
+    runs-on: [self-hosted, Windows, X64, reto-banxico]
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: powershell
+    env:
+      PYTHONUTF8: '1'
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v7
+      - name: Localizar Quarto instalado por el usuario
+        run: |
+          $q = Get-Command quarto -ErrorAction SilentlyContinue
+          $candidates = @()
+          if ($q) { $candidates += $q.Source }
+          $dir = Join-Path $env:LOCALAPPDATA 'Programs\Quarto'
+          if (Test-Path $dir) {
+            $candidates += @(Get-ChildItem $dir -Recurse -File -Filter quarto.cmd | Sort-Object FullName -Descending | ForEach-Object FullName)
+          }
+          $quarto = $candidates | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
+          if (-not $quarto) { throw 'No se encontró Quarto en PATH ni en LOCALAPPDATA\Programs\Quarto' }
+          & $quarto --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          [IO.File]::AppendAllText($env:GITHUB_ENV, "RETO_QUARTO=$quarto"+[Environment]::NewLine, [Text.UTF8Encoding]::new($false))
+      - name: Preparar Conda
+        run: ./.github/scripts/bootstrap-windows.ps1
+      - name: Dependencia para plantilla Word
+        run: |
+          & $env:RETO_CONDA_EXE run --prefix $env:RETO_CONDA_PREFIX python -m pip install python-docx==1.2.0 pymupdf==1.26.7
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Instalar Poppins en el perfil de Windows
+        run: |
+          & $env:RETO_CONDA_EXE run --prefix $env:RETO_CONDA_PREFIX python -m retobanxico.graficas.fuentes
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          ./informes/2024/quarto/instalar-poppins.ps1
+      - name: Localizar o instalar TinyTeX sin administrador
+        run: |
+          $tiny = Join-Path $env:APPDATA 'TinyTeX\bin\windows'
+          if (Test-Path (Join-Path $tiny 'xelatex.exe')) { $env:Path = "$tiny;$env:Path" }
+          if (-not (Get-Command xelatex.exe -ErrorAction SilentlyContinue)) {
+            & $env:RETO_QUARTO install tinytex --no-prompt
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+      - name: Compilar seis variantes DOCX y PDF
+        run: |
+          & $env:RETO_CONDA_EXE run --no-capture-output --prefix $env:RETO_CONDA_PREFIX python experimentos/experiment001-font-size/comparar.py --quarto "$env:RETO_QUARTO"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: experiment001-font-size
+          path: experimentos/experiment001-font-size/resultados/
+          if-no-files-found: warn
+      - name: Versionar resultados
+        run: |
+          git add -- experimentos/experiment001-font-size/resultados
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git diff --cached --quiet
+          if ($LASTEXITCODE -eq 0) { exit 0 }
+          if ($LASTEXITCODE -ne 1) { exit $LASTEXITCODE }
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Experiment001: comparar seis tamaños Poppins en PDF y Word'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git push origin HEAD:refs/heads/feat/banxico-figure-style
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

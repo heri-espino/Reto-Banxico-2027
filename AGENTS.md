@@ -45,3 +45,7 @@ Usa el contexto y la normalización de `src/retobanxico/graficas/estilo.py` medi
 ## Informe Quarto
 
 Para maquetación del informe histórico consulta `informes/2024/quarto/README.md`. El Markdown es fuente única; `preparar.py`, `estilo.tex` y `finalizar_word.py` definen la presentación. No reescribir análisis para cambios editoriales. Verificar los archivos generados y conservar ambos formatos en Git.
+
+## Experimentos de presentación
+
+`experimentos/experiment001-font-size/` compara seis tamaños del cuerpo del informe con Quarto. Conservar los resultados, no sobrescribir el informe canónico hasta que el equipo elija. Revisar el README y las validaciones antes de ejecutar.
