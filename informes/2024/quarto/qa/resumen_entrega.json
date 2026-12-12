@@ -1,0 +1,236 @@
+{
+  "edition": "entrega",
+  "pdf_pages": 54,
+  "pdf_body_pt": 12.0,
+  "pdf_graph_note_pt": 9.0,
+  "pdf_footnote_pt": 9.0,
+  "docx_body_pt": 12,
+  "docx_columns": 1,
+  "docx_line_spacing": 2,
+  "docx_header": false,
+  "auto_hyphenation": false,
+  "footnotes": 53,
+  "svg_count": 63,
+  "pages": [
+    {
+      "page": 1,
+      "page_number_x": 528.9599609375
+    },
+    {
+      "page": 2,
+      "page_number_x": 525.9000244140625
+    },
+    {
+      "page": 3,
+      "page_number_x": 525.7319946289062
+    },
+    {
+      "page": 4,
+      "page_number_x": 525.2520141601562
+    },
+    {
+      "page": 5,
+      "page_number_x": 525.2640380859375
+    },
+    {
+      "page": 6,
+      "page_number_x": 525.1799926757812
+    },
+    {
+      "page": 7,
+      "page_number_x": 526.2479858398438
+    },
+    {
+      "page": 8,
+      "page_number_x": 525.22802734375
+    },
+    {
+      "page": 9,
+      "page_number_x": 525.239990234375
+    },
+    {
+      "page": 10,
+      "page_number_x": 521.4240112304688
+    },
+    {
+      "page": 11,
+      "page_number_x": 525.1199951171875
+    },
+    {
+      "page": 12,
+      "page_number_x": 522.0599975585938
+    },
+    {
+      "page": 13,
+      "page_number_x": 521.8919677734375
+    },
+    {
+      "page": 14,
+      "page_number_x": 521.4119873046875
+    },
+    {
+      "page": 15,
+      "page_number_x": 521.4240112304688
+    },
+    {
+      "page": 16,
+      "page_number_x": 521.3399658203125
+    },
+    {
+      "page": 17,
+      "page_number_x": 522.407958984375
+    },
+    {
+      "page": 18,
+      "page_number_x": 521.3880004882812
+    },
+    {
+      "page": 19,
+      "page_number_x": 521.4000244140625
+    },
+    {
+      "page": 20,
+      "page_number_x": 518.364013671875
+    },
+    {
+      "page": 21,
+      "page_number_x": 522.0599975585938
+    },
+    {
+      "page": 22,
+      "page_number_x": 519.0
+    },
+    {
+      "page": 23,
+      "page_number_x": 518.83203125
+    },
+    {
+      "page": 24,
+      "page_number_x": 518.3519897460938
+    },
+    {
+      "page": 25,
+      "page_number_x": 518.364013671875
+    },
+    {
+      "page": 26,
+      "page_number_x": 518.280029296875
+    },
+    {
+      "page": 27,
+      "page_number_x": 519.3480224609375
+    },
+    {
+      "page": 28,
+      "page_number_x": 518.3280029296875
+    },
+    {
+      "page": 29,
+      "page_number_x": 518.3399658203125
+    },
+    {
+      "page": 30,
+      "page_number_x": 518.196044921875
+    },
+    {
+      "page": 31,
+      "page_number_x": 521.8919677734375
+    },
+    {
+      "page": 32,
+      "page_number_x": 518.83203125
+    },
+    {
+      "page": 33,
+      "page_number_x": 518.6640014648438
+    },
+    {
+      "page": 34,
+      "page_number_x": 518.1839599609375
+    },
+    {
+      "page": 35,
+      "page_number_x": 518.196044921875
+    },
+    {
+      "page": 36,
+      "page_number_x": 518.1119995117188
+    },
+    {
+      "page": 37,
+      "page_number_x": 519.1799926757812
+    },
+    {
+      "page": 38,
+      "page_number_x": 518.1600341796875
+    },
+    {
+      "page": 39,
+      "page_number_x": 518.1719970703125
+    },
+    {
+      "page": 40,
+      "page_number_x": 517.7160034179688
+    },
+    {
+      "page": 41,
+      "page_number_x": 521.4119873046875
+    },
+    {
+      "page": 42,
+      "page_number_x": 518.3519897460938
+    },
+    {
+      "page": 43,
+      "page_number_x": 518.1839599609375
+    },
+    {
+      "page": 44,
+      "page_number_x": 517.7039794921875
+    },
+    {
+      "page": 45,
+      "page_number_x": 517.7160034179688
+    },
+    {
+      "page": 46,
+      "page_number_x": 517.6319580078125
+    },
+    {
+      "page": 47,
+      "page_number_x": 518.7000122070312
+    },
+    {
+      "page": 48,
+      "page_number_x": 517.6799926757812
+    },
+    {
+      "page": 49,
+      "page_number_x": 517.6920166015625
+    },
+    {
+      "page": 50,
+      "page_number_x": 517.72802734375
+    },
+    {
+      "page": 51,
+      "page_number_x": 521.4240112304688
+    },
+    {
+      "page": 52,
+      "page_number_x": 518.364013671875
+    },
+    {
+      "page": 53,
+      "page_number_x": 518.196044921875
+    },
+    {
+      "page": 54,
+      "page_number_x": 517.7160034179688
+    }
+  ],
+  "bytes": {
+    ".docx": 1764032,
+    ".pdf": 1634098
+  }
+}
