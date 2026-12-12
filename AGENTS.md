@@ -51,3 +51,5 @@ Para maquetación del informe histórico consulta `informes/2024/quarto/README.m
 `experimentos/experiment001-font-size/` compara seis tamaños del cuerpo del informe con Quarto. Conservar los resultados, no sobrescribir el informe canónico hasta que el equipo elija. Revisar el README y las validaciones antes de ejecutar.
 
 La decisión editorial posterior a Experiment001 es cuerpo Poppins 9 pt, notas 7.5 pt y leyendas 8 pt. Mantener justificación sin división automática de palabras en DOCX y PDF. Las bases oficiales prevalecen al preparar la entrega.
+
+Conservar dos ediciones del informe, editorial (9 pt, dos columnas) y entrega (12 pt, una columna, doble espacio, sin encabezados). Seleccionar con RETO_EDICION; ambas usan el mismo Markdown. No duplicar ni reescribir el contenido.

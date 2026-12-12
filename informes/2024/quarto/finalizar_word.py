@@ -8,9 +8,9 @@ from docx.oxml.ns import qn
 from docx.shared import Inches, Pt
 from docx.text.paragraph import Paragraph
 
-from preparar import HERE, COLUMN, FONT, BODY_PT, NOTE_PT, CAPTION_PT, layout, whole_words
+from preparar import HERE, COLUMN, FONT, BODY_PT, NOTE_PT, CAPTION_PT, BODY_SPACING, ENTREGA, STEM, layout, whole_words
 
-FILE = HERE / "folio_2954713.docx"
+FILE = HERE / f"{STEM}.docx"
 
 
 def normalize():
@@ -22,7 +22,7 @@ def normalize():
         pf = p.paragraph_format
         whole_words(node.get_or_add_pPr())
         if name == "Heading 1":
-            pf.page_break_before = not first
+            pf.page_break_before = not first and not ENTREGA
             first = False
         if node.xpath(".//w:drawing"):
             p.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -31,7 +31,8 @@ def normalize():
             pf.space_after = Pt(3)
             pf.keep_together = True
         elif name in ("Normal", "Body Text", "First Paragraph", "Graph Note"):
-            pf.line_spacing = 1
+            pf.line_spacing = 1 if name == "Graph Note" else BODY_SPACING
+            p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
         if name in ("Caption", "Image Caption", "Table Caption"):
             pf.keep_with_next = True
 
@@ -60,6 +61,20 @@ def normalize():
             for w in tbl.xpath("./w:tblPr/w:tblW"):
                 w.set(qn("w:type"), "dxa")
                 w.set(qn("w:w"), str(limit))
+    if ENTREGA:
+        # Ajustar paneles dentro de celdas después de normalizar la tabla.
+        for shape in doc.inline_shapes:
+            cells = shape._inline.xpath("ancestor::w:tc")
+            if cells:
+                widths = cells[0].xpath("./w:tcPr/w:tcW")
+                if widths and widths[0].get(qn("w:type")) == "dxa":
+                    available = max(1, int(widths[0].get(qn("w:w"))) - 150) * 635
+                else:
+                    available = int(Inches(COLUMN / 2 - .12))
+                if shape.width > available:
+                    ratio = available / shape.width
+                    shape.height = round(shape.height * ratio)
+                    shape.width = available
     doc.save(FILE)
 
     # Elimina fuentes de tema y valores directos heredados (incluidas notas al pie).

@@ -27,3 +27,23 @@ El flujo `informe-quarto.yml` compila ambos formatos en el runner Windows, publi
 ## Decisión editorial tras Experiment001
 
 Se eligió Poppins 9 pt. Se mantienen los títulos principales y las gráficas. Las notas de gráfica y al pie usan 7.5 pt, los títulos de gráfica 8 pt. Word desactiva autoHyphenation y activa suppressAutoHyphens, con wordWrap=0; XeLaTeX usa penalizaciones 10000 para guiones automáticos y explícitos, y espacio elástico. Se conservan los guiones ortográficos y los textos históricos; en casos excepcionales (URL, identificadores largos, palabras con guiones originales) se debe comprobar el ajuste visual. El verificador mide tamaños reales del PDF y busca posibles particiones en líneas contiguas.
+
+## Dos ediciones desde la misma fuente
+
+- Editorial: archivos `folio_2954713.docx/pdf`, Poppins 9 pt, dos columnas, sencillo, encabezados alternos.
+- Entrega: archivos `folio_2954713_entrega.docx/pdf`, Poppins 12 pt, carta, una columna, doble espacio en cuerpo, justificación sin división silábica, sin encabezados, número inferior derecho en todas las páginas. Márgenes laterales y superior 1.10 pulgadas, inferior 1.05, notas 9 pt sencillas, títulos de gráficas 10 pt. Se mantienen los grupos de paneles lado a lado y secciones continuas. Estas decisiones se inspiran en la captura histórica; no certifican cumplimiento de la plantilla oficial 2027, ni del límite de palabras. Los datos y el Markdown son comunes.
+
+Para generar la edición de entrega, desde esta carpeta:
+
+```powershell
+$env:RETO_EDICION = 'entrega'
+python preparar.py docx
+quarto render folio_2954713_entrega.qmd --to docx
+python finalizar_word.py
+python preparar.py pdf
+quarto render folio_2954713_entrega.qmd --to pdf
+python verificar_entrega.py
+Remove-Item Env:RETO_EDICION
+```
+
+El workflow genera y valida ambas ediciones, conservando plantillas y resultados independientes. No se modifica ni elimina el experimento histórico de tamaños. Verificar la paginación de Word en una instalación con Poppins antes de la entrega.

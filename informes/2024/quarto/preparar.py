@@ -1,5 +1,6 @@
 """Configura el diseño editorial común y prepara la fuente Quarto por formato."""
 import argparse
+import os
 import re
 import shutil
 from pathlib import Path
@@ -15,13 +16,20 @@ from retobanxico.graficas.fuentes import instalar
 
 HERE = Path(__file__).resolve().parent
 FONT = "Poppins"
-BODY_PT = 9
-NOTE_PT = 7.5
-CAPTION_PT = 8
+EDICION = os.environ.get("RETO_EDICION", "editorial")
+if EDICION not in ("editorial", "entrega"):
+    raise ValueError(f"Edición desconocida: {EDICION}")
+ENTREGA = EDICION == "entrega"
+STEM = "folio_2954713_entrega" if ENTREGA else "folio_2954713"
+REF = "referencia_entrega.docx" if ENTREGA else "referencia.docx"
+BODY_PT = 12 if ENTREGA else 9
+NOTE_PT = 9 if ENTREGA else 7.5
+CAPTION_PT = 10 if ENTREGA else 8
+BODY_SPACING = 2 if ENTREGA else 1
 BLUE = RGBColor.from_string("1B2E49")
-MARGIN = 0.70
+MARGIN = 1.10 if ENTREGA else 0.70
 GAP = 0.35
-COLUMN = (8.5 - 2 * MARGIN - GAP) / 2
+COLUMN = 8.5 - 2 * MARGIN if ENTREGA else (8.5 - 2 * MARGIN - GAP) / 2
 FOLIO = "Folio 2954713"
 FOOTER = "Reto Banxico 2024"
 
@@ -118,7 +126,7 @@ def layout(doc):
             style.base_style = doc.styles["Normal"]
         set_font(style, BODY_PT, color=RGBColor(0, 0, 0))
         pf = style.paragraph_format
-        pf.line_spacing = 1
+        pf.line_spacing = BODY_SPACING
         pf.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
         pf.space_before = Pt(0)
         pf.space_after = Pt(5)
@@ -138,7 +146,7 @@ def layout(doc):
         pf.space_after = Pt(5)
         pf.keep_with_next = True
         pf.keep_together = True
-        pf.page_break_before = i == 1
+        pf.page_break_before = i == 1 and not ENTREGA
     for name, size, bold, align, color in (
         ("Title", 18, True, WD_ALIGN_PARAGRAPH.CENTER, BLUE),
         ("Subtitle", 11, False, WD_ALIGN_PARAGRAPH.CENTER, BLUE),
@@ -148,7 +156,7 @@ def layout(doc):
         ("Graph Note", NOTE_PT, False, WD_ALIGN_PARAGRAPH.JUSTIFY, RGBColor(0, 0, 0)),
         ("Footnote Text", NOTE_PT, False, WD_ALIGN_PARAGRAPH.JUSTIFY, RGBColor(0, 0, 0)),
         ("Header", 9, True, WD_ALIGN_PARAGRAPH.LEFT, BLUE),
-        ("Footer", 9, True, WD_ALIGN_PARAGRAPH.LEFT, BLUE),
+        ("Footer", 12 if ENTREGA else 9, not ENTREGA, WD_ALIGN_PARAGRAPH.RIGHT if ENTREGA else WD_ALIGN_PARAGRAPH.LEFT, RGBColor(0, 0, 0) if ENTREGA else BLUE),
     ):
         if name not in doc.styles:
             doc.styles.add_style(name, WD_STYLE_TYPE.PARAGRAPH)
@@ -179,11 +187,11 @@ def layout(doc):
             "w:compat", "w:docVars", "w:rsids", "w:themeFontLang"
         )
     auto.set(qn("w:val"), "0")
-    doc.settings.odd_and_even_pages_header_footer = True
+    doc.settings.odd_and_even_pages_header_footer = not ENTREGA
     for section in doc.sections:
         section.page_width, section.page_height = Inches(8.5), Inches(11)
         section.left_margin = section.right_margin = Inches(MARGIN)
-        section.top_margin, section.bottom_margin = Inches(.95), Inches(.85)
+        section.top_margin, section.bottom_margin = (Inches(1.10), Inches(1.05)) if ENTREGA else (Inches(.95), Inches(.85))
         section.header_distance, section.footer_distance = Inches(.45), Inches(.40)
         section.different_first_page_header_footer = False
         cols = section._sectPr.find(qn("w:cols"))
@@ -192,7 +200,7 @@ def layout(doc):
             section._sectPr.append(cols)
         for child in list(cols):
             cols.remove(child)
-        cols.set(qn("w:num"), "2")
+        cols.set(qn("w:num"), "1" if ENTREGA else "2")
         cols.set(qn("w:space"), str(round(GAP * 1440)))
         cols.set(qn("w:equalWidth"), "1")
         cols.set(qn("w:sep"), "0")
@@ -200,14 +208,27 @@ def layout(doc):
         fncols = section._sectPr.find("{http://schemas.microsoft.com/office/word/2012/wordml}footnoteColumns")
         if fncols is not None:
             section._sectPr.remove(fncols)
-        header_footer(section, True)
-        header_footer(section, False)
+        if ENTREGA:
+            # Sin encabezados ni numeración alterna: un único campo PAGE a la derecha.
+            for ref in list(section._sectPr):
+                if ref.tag == qn("w:headerReference") or ref.tag == qn("w:footerReference"):
+                    section._sectPr.remove(ref)
+            footer = section.footer
+            footer.is_linked_to_previous = False
+            p = footer.paragraphs[0]
+            p.clear()
+            p.style = "Footer"
+            p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+            field(p)
+        else:
+            header_footer(section, True)
+            header_footer(section, False)
     return doc
 
 
 def reference():
     doc = layout(Document())
-    doc.save(HERE / "referencia.docx")
+    doc.save(HERE / REF)
 
 
 def prepare(fmt):
@@ -216,9 +237,19 @@ def prepare(fmt):
         source = re.sub(r"graficas/svg/([^)\s]+)\.svg", r"graficas/pdf/\1.pdf", source)
     # Eliminar únicamente guiones blandos opcionales; conservar guiones léxicos.
     source = source.replace("\u00ad", "")
-    # Los paneles múltiples se apilan para que los ejes se lean dentro de una columna.
-    source = source.replace("layout-ncol=2", "layout-ncol=1")
-    source = source.replace("width=82%", "width=100%").replace("width=95%", "width=100%")
+    if ENTREGA:
+        # Mantener las composiciones originales a dos paneles en el ancho de página.
+        source = source.replace("reference-doc: referencia.docx", f"reference-doc: {REF}")
+        source = source.replace("classoption: [twocolumn, twoside]", "classoption: [oneside, onecolumn]")
+        source = source.replace("inner=0.70in", "left=1.10in").replace("outer=0.70in", "right=1.10in")
+        source = source.replace("top=0.95in", "top=1.10in").replace("bottom=0.85in", "bottom=1.05in")
+        source = source.replace("linestretch: 1", "linestretch: 2")
+        source = source.replace("include-in-header: estilo.tex", "include-in-header: estilo_entrega.tex")
+        source = source.replace('subtitle: "Folio 2954713 · edición histórica remaquetada"\n', "")
+    else:
+        # Los paneles múltiples se apilan para que los ejes se lean dentro de una columna.
+        source = source.replace("layout-ncol=2", "layout-ncol=1")
+        source = source.replace("width=82%", "width=100%").replace("width=95%", "width=100%")
     # Las notas de gráficas se conservan textualmente y se presentan en cuerpo pequeño.
     def notes(match):
         block = "\n\n".join(line.strip()[1:-1] for line in match[0].splitlines() if line.strip())
@@ -227,7 +258,7 @@ def prepare(fmt):
         return "```{=latex}\n\\begin{graphnote}\n```\n\n" + block + "\n\n```{=latex}\n\\end{graphnote}\n```\n\n"
     # Las notas extraídas del Word histórico son párrafos completos en cursiva.
     source = re.sub(r"(?m)(?:^\*[^*\n][^\n]*\*\n(?:\n|$))+", notes, source)
-    if fmt == "pdf":
+    if fmt == "pdf" and not ENTREGA:
         parts = re.split(r"(?m)(?=^# )", source)
         if len(parts) > 2:
             source = parts[0] + parts[1] + "".join(
@@ -236,7 +267,7 @@ def prepare(fmt):
     for path in re.findall(r"!\[[^\]]*\]\(([^)]+)\)", source):
         if not (HERE / path).is_file():
             raise FileNotFoundError(path)
-    (HERE / "folio_2954713.qmd").write_text(source, encoding="utf-8")
+    (HERE / f"{STEM}.qmd").write_text(source, encoding="utf-8")
 
 
 if __name__ == "__main__":

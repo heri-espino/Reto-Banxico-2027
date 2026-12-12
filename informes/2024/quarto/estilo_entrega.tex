@@ -1,0 +1,41 @@
+% Variante de entrega de una columna. No sustituye la plantilla oficial.
+\usepackage{xcolor}
+\definecolor{BanxicoBlue}{HTML}{1B2E49}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{setspace}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\footnotesep}{5pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\raggedbottom
+\newcommand{\pieentrega}{%
+  \fancyhf{}%
+  \fancyfoot[R]{\normalfont\fontsize{12bp}{14bp}\selectfont\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
+\pagestyle{fancy}
+\pieentrega
+\fancypagestyle{plain}{\pieentrega}
+\titleformat{\section}{\color{BanxicoBlue}\bfseries\fontsize{14bp}{17bp}\selectfont}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\color{BanxicoBlue}\bfseries\fontsize{12bp}{15bp}\selectfont}{\thesubsection.}{0.6em}{}
+\DeclareCaptionFont{banxicoentrega}{\def\baselinestretch{1}\color{BanxicoBlue}\fontsize{10bp}{12bp}\selectfont}
+\captionsetup{font=banxicoentrega,labelfont=bf,textfont=bf,justification=centering,singlelinecheck=false,skip=4pt}
+\newenvironment{graphnote}{\par\begingroup\def\baselinestretch{1}\fontsize{9bp}{11bp}\selectfont\setlength{\parskip}{2pt}\setlength{\parindent}{0pt}}{\par\endgroup\smallskip}
+\makeatletter
+\AddToHook{begindocument/end}{%
+  \let\retooriginalnormalsize\normalsize
+  \renewcommand{\normalsize}{\retooriginalnormalsize\@setfontsize\normalsize{12bp}{14.5bp}}%
+  \let\retooriginalfootnotesize\footnotesize
+  \renewcommand{\footnotesize}{\retooriginalfootnotesize\def\baselinestretch{1}\@setfontsize\footnotesize{9bp}{11bp}}%
+  \setstretch{2}%
+  \normalsize
+  \hyphenpenalty=10000\relax
+  \exhyphenpenalty=10000\relax
+  \tolerance=3000\relax
+  \emergencystretch=3em\relax
+}
+\makeatother

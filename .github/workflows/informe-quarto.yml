@@ -86,6 +86,23 @@ jobs:
         run: |
           & $env:RETO_CONDA_EXE run --prefix $env:RETO_CONDA_PREFIX python verificar.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Generar y verificar edición de entrega
+        working-directory: informes/2024/quarto
+        env:
+          RETO_EDICION: entrega
+        run: |
+          & $env:RETO_CONDA_EXE run --prefix $env:RETO_CONDA_PREFIX python preparar.py docx
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $env:RETO_QUARTO render folio_2954713_entrega.qmd --to docx
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $env:RETO_CONDA_EXE run --prefix $env:RETO_CONDA_PREFIX python finalizar_word.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $env:RETO_CONDA_EXE run --prefix $env:RETO_CONDA_PREFIX python preparar.py pdf
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $env:RETO_QUARTO render folio_2954713_entrega.qmd --to pdf
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $env:RETO_CONDA_EXE run --prefix $env:RETO_CONDA_PREFIX python verificar_entrega.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -96,11 +113,14 @@ jobs:
             informes/2024/quarto/folio_2954713.pdf
             informes/2024/quarto/assets/**
             informes/2024/quarto/referencia.docx
+            informes/2024/quarto/referencia_entrega.docx
+            informes/2024/quarto/folio_2954713_entrega.docx
+            informes/2024/quarto/folio_2954713_entrega.pdf
             informes/2024/quarto/qa/**
           if-no-files-found: warn
       - name: Versionar fuente y entregables
         run: |
-          git add -- informes/2024/quarto/folio_2954713.markdown informes/2024/quarto/folio_2954713.docx informes/2024/quarto/folio_2954713.pdf informes/2024/quarto/assets informes/2024/quarto/referencia.docx informes/2024/quarto/qa/resumen.json
+          git add -- informes/2024/quarto/folio_2954713.markdown informes/2024/quarto/folio_2954713.docx informes/2024/quarto/folio_2954713.pdf informes/2024/quarto/assets informes/2024/quarto/referencia.docx informes/2024/quarto/qa/resumen.json informes/2024/quarto/folio_2954713_entrega.docx informes/2024/quarto/folio_2954713_entrega.pdf informes/2024/quarto/referencia_entrega.docx informes/2024/quarto/qa/resumen_entrega.json
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           git diff --cached --quiet
           if ($LASTEXITCODE -eq 0) { exit 0 }
