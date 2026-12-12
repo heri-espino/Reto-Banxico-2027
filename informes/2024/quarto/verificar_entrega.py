@@ -6,6 +6,7 @@ from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 
 import pymupdf
+from verificar_notas import audit
 
 HERE = Path(__file__).resolve().parent
 BASE = HERE / "folio_2954713_entrega"
@@ -21,7 +22,9 @@ with ZipFile(BASE.with_suffix(".docx")) as z:
     assert normal.find(f"{W}pPr/{W}jc").get(W+"val") == "both"
     assert settings.find(W+"autoHyphenation").get(W+"val") == "0"
     assert not list(root.iter(W+"headerReference"))
+    assert settings.find(f"{W}footnotePr/{W}pos").get(W+"val") == "pageBottom"
     for sect in root.iter(W+"sectPr"):
+        assert sect.find(f"{W}footnotePr/{W}pos").get(W+"val") == "pageBottom"
         assert sect.find(W+"cols").get(W+"num") == "1"
         size = sect.find(W+"pgSz")
         assert size.get(W+"w") == "12240" and size.get(W+"h") == "15840"
@@ -60,7 +63,9 @@ with pymupdf.open(BASE.with_suffix(".pdf")) as pdf:
             page.get_pixmap(matrix=pymupdf.Matrix(1.4, 1.4), alpha=False).save(qa/f"entrega-{i:02}.png")
     content = re.sub(r"\s+", "", "".join(p.get_text() for p in pdf))
     assert "10.75%" in content and "11.00%" in content
-    summary = {"edition":"entrega", "pdf_pages":len(pdf), "pdf_body_pt":body[0]["size"],
+    footnote_audit = audit(pdf, columns=1, margin=79.2, bottom=75.6,
+                          note_size=9, preview_prefix="entrega")
+    summary = {"docx_footnote_position":"pageBottom","pdf_footnote_audit":footnote_audit,"edition":"entrega", "pdf_pages":len(pdf), "pdf_body_pt":body[0]["size"],
                "pdf_graph_note_pt":notes[0]["size"], "pdf_footnote_pt":foot[0]["size"],
                "docx_body_pt":12,"docx_columns":1,"docx_line_spacing":2,
                "docx_header":False,"auto_hyphenation":False,"footnotes":53,"svg_count":svg,

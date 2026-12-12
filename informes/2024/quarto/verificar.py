@@ -26,6 +26,7 @@ with ZipFile(base.with_suffix(".docx")) as z:
 # Pruebas editoriales, además de la integridad de los datos y las imágenes.
 import json
 import pymupdf
+from verificar_notas import audit
 
 with ZipFile(base.with_suffix(".docx")) as z:
     root = ET.fromstring(z.read("word/document.xml"))
@@ -46,7 +47,9 @@ with ZipFile(base.with_suffix(".docx")) as z:
         st = next(s for s in styles.iter(w + "style") if s.get(w + "styleId") == style_id)
         assert st.find(f"{w}rPr/{w}sz").get(w + "val") == size, style_id
     assert not list(root.iter(w + "softHyphen"))
+    assert settings.find(f"{w}footnotePr/{w}pos").get(w + "val") == "pageBottom"
     for sect in root.iter(w + "sectPr"):
+        assert sect.find(f"{w}footnotePr/{w}pos").get(w + "val") == "pageBottom"
         assert {h.get(w + "type") for h in sect.findall(w + "headerReference")} >= {"default", "even"}
         assert {h.get(w + "type") for h in sect.findall(w + "footerReference")} >= {"default", "even"}
 
@@ -91,7 +94,9 @@ with pymupdf.open(base.with_suffix(".pdf")) as pdf:
                         possible.append({"page": idx + 1, "word": a + b})
     print("Posibles particiones automáticas:", possible)
     assert not possible, possible
-    summary = {"pdf_measured_body_pt": body[0]["size"], "pdf_measured_graph_note_pt": graph_notes[0]["size"], "pdf_measured_footnote_pt": footnotes[0]["size"], "possible_hyphenated_words": possible, "pdf_pages": len(pdf), "pdf_fonts": fonts, "pages": pages,
+    footnote_audit = audit(pdf, columns=2, margin=50.4, bottom=61.2,
+                          note_size=7.5, preview_prefix="editorial")
+    summary = {"docx_footnote_position": "pageBottom", "pdf_footnote_audit": footnote_audit, "pdf_measured_body_pt": body[0]["size"], "pdf_measured_graph_note_pt": graph_notes[0]["size"], "pdf_measured_footnote_pt": footnotes[0]["size"], "possible_hyphenated_words": possible, "pdf_pages": len(pdf), "pdf_fonts": fonts, "pages": pages,
                "docx_columns": 2, "docx_font": "Poppins", "docx_font_pt": 9, "note_font_pt": 7.5, "caption_font_pt": 8, "auto_hyphenation": False,
                "footnotes": 53, "svg_minimum": 63,
                "bytes": {ext: base.with_suffix(ext).stat().st_size for ext in (".markdown", ".docx", ".pdf")}}

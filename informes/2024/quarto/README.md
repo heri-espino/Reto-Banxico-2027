@@ -47,3 +47,7 @@ Remove-Item Env:RETO_EDICION
 ```
 
 El workflow genera y valida ambas ediciones, conservando plantillas y resultados independientes. No se modifica ni elimina el experimento histórico de tamaños. Verificar la paginación de Word en una instalación con Poppins antes de la entrega.
+
+## Notas al pie y citas
+
+Ambas ediciones anclan las notas textuales al pie de la página (en la columna correspondiente para PDF editorial), con espacio blanco elástico por encima. LaTeX conserva `raggedbottom` y usa `footmisc` con la opción `bottom`; no estira los párrafos. Word fija `w:footnotePr/w:pos=pageBottom` en las opciones globales y cada sección, sin alterar numeración. Los pies de gráficas y fuentes permanecen junto a las gráficas. Los verificadores revisan los ajustes OOXML y la geometría de los separadores y últimas líneas de los bloques de notas en PDF; el artefacto incluye una página de ejemplo por edición. La paginación real de Word requiere comprobación en Word. Para el trabajo de investigación, las citas textuales se entrecomillan y se identifican las fuentes en notas al pie, de acuerdo con el inciso h) mostrado por el equipo. No se agregan comillas a paráfrasis ni se inventan citas en el manuscrito histórico; la revisión de atribuciones corresponde al equipo.

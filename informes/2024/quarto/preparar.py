@@ -113,6 +113,22 @@ def whole_words(ppr):
         node.set(qn("w:val"), value)
 
 
+def footnotes_at_bottom(parent):
+    """Conservar las propiedades de numeración; fijar la ubicación de notas."""
+    props = parent.find(qn("w:footnotePr"))
+    if props is None:
+        props = OxmlElement("w:footnotePr")
+        parent.insert_element_before(
+            props, "w:endnotePr", "w:type", "w:pgSz", "w:pgMar",
+            "w:cols", "w:compat", "w:docVars", "w:rsids", "w:themeFontLang"
+        )
+    pos = props.find(qn("w:pos"))
+    if pos is None:
+        pos = OxmlElement("w:pos")
+        props.insert(0, pos)
+    pos.set(qn("w:val"), "pageBottom")
+
+
 def layout(doc):
     """Aplicar estilos y secciones a la referencia y al DOCX real."""
     for style in doc.styles:
@@ -177,6 +193,7 @@ def layout(doc):
         if style.type == WD_STYLE_TYPE.PARAGRAPH:
             whole_words(style.element.get_or_add_pPr())
     settings = doc.settings.element
+    footnotes_at_bottom(settings)
     auto = settings.find(qn("w:autoHyphenation"))
     if auto is None:
         auto = OxmlElement("w:autoHyphenation")
@@ -189,6 +206,7 @@ def layout(doc):
     auto.set(qn("w:val"), "0")
     doc.settings.odd_and_even_pages_header_footer = not ENTREGA
     for section in doc.sections:
+        footnotes_at_bottom(section._sectPr)
         section.page_width, section.page_height = Inches(8.5), Inches(11)
         section.left_margin = section.right_margin = Inches(MARGIN)
         section.top_margin, section.bottom_margin = (Inches(1.10), Inches(1.05)) if ENTREGA else (Inches(.95), Inches(.85))

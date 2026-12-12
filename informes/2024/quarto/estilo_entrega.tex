@@ -4,6 +4,8 @@
 \usepackage{fancyhdr}
 \usepackage{titlesec}
 \usepackage{caption}
+% Mantener las notas al pie abajo sin estirar párrafos ni figuras.
+\usepackage[bottom]{footmisc}
 \usepackage{setspace}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt plus 1pt minus 1pt}
@@ -11,6 +13,8 @@
 \setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
 \setlength{\intextsep}{6pt plus 2pt minus 2pt}
 \raggedbottom
+\setlength{\skip\footins}{12pt plus 2pt minus 2pt}
+\renewcommand{\footnoterule}{\kern-3pt\hrule width .33\columnwidth height .4pt\kern 2.6pt}
 \newcommand{\pieentrega}{%
   \fancyhf{}%
   \fancyfoot[R]{\normalfont\fontsize{12bp}{14bp}\selectfont\thepage}%
