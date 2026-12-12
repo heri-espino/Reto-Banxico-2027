@@ -1,0 +1,17 @@
+name: Regenerar estilo Banxico
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: estilo-banxico-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  regenerar:
+    uses: ./.github/workflows/bootstrap-runner.yml
+    with:
+      regenerar: true

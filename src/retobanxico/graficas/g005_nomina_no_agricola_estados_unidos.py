@@ -8,6 +8,8 @@ import pandas as pd
 
 from retobanxico import DATOS_2024
 
+from .ejes import marcar_barras_recortadas, ticks_anuales_indexados
+
 
 def crear(datos=DATOS_2024):
     """Construye la figura con la instantánea indicada de los datos."""
@@ -18,34 +20,13 @@ def crear(datos=DATOS_2024):
 
     _fig, ax = plt.subplots(figsize=(10, 6))
 
-    plt.bar(basena.index, basena["Plazas"], color="black")
-    plt.xlim(-1.5)
-
-    plt.text(
-        -1.7206,
-        -533,
-        "    |                          |                          |                          |                          |                          |                          |",
-    )
-    plt.text(
-        -4,
-        -610,
-        "     2018                   2019                   2020                   2021                   2022                   2023                   2024",
-    )
-    plt.text(68, -480, "Enero")
-    plt.xticks([])
-    plt.axhline(y=0, color="black", linewidth=0.5)
-
-    plt.plot([27, 35], [930, 870], color="white", linewidth=1.5)
-    plt.plot([27.6, 32.5], [950, 915], color="red", linewidth=1.5)
-    plt.plot([27.6, 32.5], [900, 860.5], color="red", linewidth=1.5)
-    plt.text(22, 900, "4,565")
-
-    plt.plot([25.6, 27.5], [-410, -425], color="white", linewidth=1.5)
-    plt.plot([25.6, 27.5], [-385, -400], color="red", linewidth=1.5)
-    plt.plot([25.6, 27.5], [-435, -450], color="red", linewidth=1.5)
-    plt.text(18.5, -430, "-20,514")
-
-    plt.ylim(-500, 1000)
+    barras = ax.bar(basena.index, basena["Plazas"], color="black")
+    ticks_anuales_indexados(ax, basena["Fecha"])
+    ax.set_ylim(-500, 1000)
+    ax.axhline(y=0, color="black", linewidth=0.5)
+    ax.text(.98, .02, "Enero",
+            transform=ax.transAxes, ha="right")
+    marcar_barras_recortadas(ax, barras, solo_extremos=True)
 
     ax.spines["bottom"].set_color("black")
     ax.spines["left"].set_color("black")

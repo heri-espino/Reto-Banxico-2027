@@ -1,0 +1,146 @@
+name: Compilar informe histórico con Quarto
+on:
+  push:
+    branches: [feat/banxico-figure-style]
+    paths:
+      - 'informes/2024/quarto/**'
+      - 'src/retobanxico/graficas/**'
+      - 'tests/**'
+      - 'environment.yml'
+      - 'pyproject.toml'
+      - '.github/scripts/**'
+      - '.github/workflows/informe-quarto.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: estilo-banxico-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  informe:
+    if: github.repository == 'heri-espino/Reto-Banxico-2027' && github.ref == 'refs/heads/feat/banxico-figure-style'
+    runs-on: [self-hosted, Windows, X64, reto-banxico]
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: powershell
+    env:
+      PYTHONUTF8: '1'
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v7
+      - name: Localizar Quarto instalado por el usuario
+        run: |
+          $q = Get-Command quarto -ErrorAction SilentlyContinue
+          $candidates = @()
+          if ($q) { $candidates += $q.Source }
+          $dir = Join-Path $env:LOCALAPPDATA 'Programs\Quarto'
+          if (Test-Path $dir) {
+            $candidates += @(Get-ChildItem $dir -Recurse -File -Filter quarto.cmd | Sort-Object FullName -Descending | ForEach-Object FullName)
+          }
+          $quarto = $candidates | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
+          if (-not $quarto) { throw 'No se encontró Quarto en PATH ni en LOCALAPPDATA\Programs\Quarto' }
+          & $quarto --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          [IO.File]::AppendAllText($env:GITHUB_ENV, "RETO_QUARTO=$quarto"+[Environment]::NewLine, [Text.UTF8Encoding]::new($false))
+      - name: Preparar Conda
+        run: ./.github/scripts/bootstrap-windows.ps1
+      - name: Dependencia para plantilla Word
+        run: |
+          & $env:RETO_CONDA_EXE run --prefix $env:RETO_CONDA_PREFIX python -m pip install python-docx==1.2.0 pymupdf==1.26.7
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Migrar fuente original (solo si no existe Markdown)
+        run: |
+          if (-not (Test-Path 'informes/2024/quarto/folio_2954713.markdown')) {
+            & $env:RETO_CONDA_EXE run --prefix $env:RETO_CONDA_PREFIX python informes/2024/quarto/migrar.py
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+      - name: Instalar Poppins en el perfil de Windows
+        run: |
+          & $env:RETO_CONDA_EXE run --prefix $env:RETO_CONDA_PREFIX python -m retobanxico.graficas.fuentes
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          ./informes/2024/quarto/instalar-poppins.ps1
+      - name: Verificar y regenerar catálogo antes de los informes
+        run: |
+          & $env:RETO_CONDA_EXE run --prefix $env:RETO_CONDA_PREFIX ruff check src tests
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $env:RETO_CONDA_EXE run --prefix $env:RETO_CONDA_PREFIX python -m unittest discover -s tests -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $env:RETO_CONDA_EXE run --prefix $env:RETO_CONDA_PREFIX python -m retobanxico.graficas
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Generar Word
+        working-directory: informes/2024/quarto
+        run: |
+          & $env:RETO_CONDA_EXE run --prefix $env:RETO_CONDA_PREFIX python preparar.py docx
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $env:RETO_QUARTO render folio_2954713.qmd --to docx
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (-not (Test-Path folio_2954713.docx)) { throw 'Word no generado' }
+          & $env:RETO_CONDA_EXE run --prefix $env:RETO_CONDA_PREFIX python finalizar_word.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Localizar o instalar TinyTeX sin administrador
+        run: |
+          $tiny = Join-Path $env:APPDATA 'TinyTeX\bin\windows'
+          if (Test-Path (Join-Path $tiny 'xelatex.exe')) { $env:Path = "$tiny;$env:Path" }
+          if (-not (Get-Command xelatex.exe -ErrorAction SilentlyContinue)) {
+            & $env:RETO_QUARTO install tinytex --no-prompt
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+      - name: Generar PDF
+        working-directory: informes/2024/quarto
+        run: |
+          & $env:RETO_CONDA_EXE run --prefix $env:RETO_CONDA_PREFIX python preparar.py pdf
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $env:RETO_QUARTO render folio_2954713.qmd --to pdf
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (-not (Test-Path folio_2954713.pdf)) { throw 'PDF no generado' }
+      - name: Verificar estructura de archivos
+        working-directory: informes/2024/quarto
+        run: |
+          & $env:RETO_CONDA_EXE run --prefix $env:RETO_CONDA_PREFIX python verificar.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Generar y verificar edición de entrega
+        working-directory: informes/2024/quarto
+        env:
+          RETO_EDICION: entrega
+        run: |
+          & $env:RETO_CONDA_EXE run --prefix $env:RETO_CONDA_PREFIX python preparar.py docx
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $env:RETO_QUARTO render folio_2954713_entrega.qmd --to docx
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $env:RETO_CONDA_EXE run --prefix $env:RETO_CONDA_PREFIX python finalizar_word.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $env:RETO_CONDA_EXE run --prefix $env:RETO_CONDA_PREFIX python preparar.py pdf
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $env:RETO_QUARTO render folio_2954713_entrega.qmd --to pdf
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $env:RETO_CONDA_EXE run --prefix $env:RETO_CONDA_PREFIX python verificar_entrega.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: informe-quarto-2024
+          path: |
+            informes/2024/quarto/folio_2954713.markdown
+            informes/2024/quarto/folio_2954713.docx
+            informes/2024/quarto/folio_2954713.pdf
+            informes/2024/quarto/assets/**
+            informes/2024/quarto/referencia.docx
+            informes/2024/quarto/referencia_entrega.docx
+            informes/2024/quarto/folio_2954713_entrega.docx
+            informes/2024/quarto/folio_2954713_entrega.pdf
+            informes/2024/quarto/qa/**
+            graficas/pdf/*.pdf
+            graficas/svg/*.svg
+          if-no-files-found: warn
+      - name: Versionar fuente y entregables
+        run: |
+          git add -- graficas/pdf graficas/svg informes/2024/quarto/folio_2954713.markdown informes/2024/quarto/folio_2954713.docx informes/2024/quarto/folio_2954713.pdf informes/2024/quarto/assets informes/2024/quarto/referencia.docx informes/2024/quarto/qa/resumen.json informes/2024/quarto/folio_2954713_entrega.docx informes/2024/quarto/folio_2954713_entrega.pdf informes/2024/quarto/referencia_entrega.docx informes/2024/quarto/qa/resumen_entrega.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git diff --cached --quiet
+          if ($LASTEXITCODE -eq 0) { exit 0 }
+          if ($LASTEXITCODE -ne 1) { exit $LASTEXITCODE }
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publicar gráficas e informes editorial y entrega con Quarto'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git push origin HEAD:refs/heads/feat/banxico-figure-style
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

@@ -25,6 +25,8 @@ jobs:
           cache-dependency-path: pyproject.toml
       - name: Instalar paquete y herramientas de verificación
         run: python -m pip install -e '.[verificacion]'
+      - name: Instalar Poppins verificado
+        run: python -m retobanxico.graficas.fuentes
       - name: Verificar el código Python
         run: ruff check src tests
       - name: Reproducir figuras y ejecutar cuadernos

@@ -1,0 +1,13 @@
+folio_2954713.qmd
+folio_2954713_files/
+.quarto/
+*.log
+*.tex
+*.aux
+
+fonts/
+qa/*.png
+*.out
+
+folio_2954713_entrega.qmd
+folio_2954713_entrega_files/

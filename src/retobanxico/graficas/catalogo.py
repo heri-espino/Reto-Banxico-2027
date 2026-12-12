@@ -12,6 +12,8 @@ import matplotlib.pyplot as plt
 
 from retobanxico import DATOS_2024, RAIZ_REPOSITORIO
 
+from .estilo import aplicar, contexto
+
 FORMATOS = ("pdf", "svg")
 METADATOS = {
     "pdf": {"CreationDate": None},
@@ -65,8 +67,10 @@ def _crear_grupo(crear, nombres, datos):
     abiertas = set(plt.get_fignums())
     seleccion = {}
     try:
-        with mpl.rc_context({"font.family": "DejaVu Serif"}):
+        with contexto():
             figuras = crear(Path(datos))
+            for figura in figuras.values():
+                aplicar(figura)
         seleccion = {nombre: figuras[nombre] for nombre in nombres}
     except Exception as error:
         error.add_note(f"Generador: {crear.__module__}")

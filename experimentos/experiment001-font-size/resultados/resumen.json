@@ -1,0 +1,65 @@
+{
+  "source_sha256": "4e8ab0012676f535cef439be5aa788cd77ad37f679252b9e418f984e2412d7ae",
+  "results": [
+    {
+      "body_pt": 6,
+      "pdf_pages": 19,
+      "pdf_measured_pt": 6.0,
+      "docx_bytes": 1764617,
+      "pdf_bytes": 1621369,
+      "svg_count": 63,
+      "docx": "poppins-06pt.docx",
+      "pdf": "poppins-06pt.pdf"
+    },
+    {
+      "body_pt": 7,
+      "pdf_pages": 19,
+      "pdf_measured_pt": 7.0,
+      "docx_bytes": 1764613,
+      "pdf_bytes": 1621788,
+      "svg_count": 63,
+      "docx": "poppins-07pt.docx",
+      "pdf": "poppins-07pt.pdf"
+    },
+    {
+      "body_pt": 8,
+      "pdf_pages": 20,
+      "pdf_measured_pt": 8.0,
+      "docx_bytes": 1764611,
+      "pdf_bytes": 1622931,
+      "svg_count": 63,
+      "docx": "poppins-08pt.docx",
+      "pdf": "poppins-08pt.pdf"
+    },
+    {
+      "body_pt": 9,
+      "pdf_pages": 21,
+      "pdf_measured_pt": 9.0,
+      "docx_bytes": 1764599,
+      "pdf_bytes": 1624018,
+      "svg_count": 63,
+      "docx": "poppins-09pt.docx",
+      "pdf": "poppins-09pt.pdf"
+    },
+    {
+      "body_pt": 10,
+      "pdf_pages": 21,
+      "pdf_measured_pt": 10.0,
+      "docx_bytes": 1764615,
+      "pdf_bytes": 1624981,
+      "svg_count": 63,
+      "docx": "poppins-10pt.docx",
+      "pdf": "poppins-10pt.pdf"
+    },
+    {
+      "body_pt": 11,
+      "pdf_pages": 23,
+      "pdf_measured_pt": 11.0,
+      "docx_bytes": 1764618,
+      "pdf_bytes": 1626023,
+      "svg_count": 63,
+      "docx": "poppins-11pt.docx",
+      "pdf": "poppins-11pt.pdf"
+    }
+  ]
+}

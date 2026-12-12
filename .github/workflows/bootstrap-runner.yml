@@ -1,0 +1,76 @@
+name: Bootstrap runner Reto Banxico
+
+on:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      regenerar:
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  bootstrap:
+    if: github.repository == 'heri-espino/Reto-Banxico-2027' && github.event_name != 'pull_request'
+    runs-on: [self-hosted, Windows, X64, reto-banxico]
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    env:
+      MPLBACKEND: Agg
+      PYTHONUTF8: '1'
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: ${{ inputs.regenerar == true && github.ref == 'refs/heads/feat/banxico-figure-style' }}
+      - name: Comprobar Windows PowerShell
+        run: |
+          Write-Host "PowerShell $($PSVersionTable.PSVersion)"
+          Write-Host "Runner: $env:RUNNER_NAME"
+      - name: Reutilizar Conda o instalar Miniforge aislado
+        run: ./.github/scripts/bootstrap-windows.ps1
+      - name: Instalar fuentes y verificar entorno
+        run: |
+          & $env:RETO_CONDA_EXE run --prefix $env:RETO_CONDA_PREFIX python -m retobanxico.graficas.fuentes
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $env:RETO_CONDA_EXE run --prefix $env:RETO_CONDA_PREFIX python -m pip check
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $env:RETO_CONDA_EXE run --prefix $env:RETO_CONDA_PREFIX python -m retobanxico.graficas --listar
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verificar código y catálogo
+        if: inputs.regenerar == true
+        run: |
+          & $env:RETO_CONDA_EXE run --prefix $env:RETO_CONDA_PREFIX ruff check src tests
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $env:RETO_CONDA_EXE run --prefix $env:RETO_CONDA_PREFIX python -m unittest discover -s tests -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Regenerar PDF y SVG
+        if: inputs.regenerar == true
+        run: |
+          & $env:RETO_CONDA_EXE run --prefix $env:RETO_CONDA_PREFIX python -m retobanxico.graficas
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        if: inputs.regenerar == true
+        with:
+          name: graficas-banxico
+          path: |
+            graficas/pdf/*.pdf
+            graficas/svg/*.svg
+          if-no-files-found: error
+      - name: Versionar exportaciones
+        if: inputs.regenerar == true && github.ref == 'refs/heads/feat/banxico-figure-style'
+        run: |
+          git add -- graficas/pdf graficas/svg
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git diff --cached --quiet
+          if ($LASTEXITCODE -eq 0) { exit 0 }
+          if ($LASTEXITCODE -ne 1) { exit $LASTEXITCODE }
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Regenerar catálogo con estilo Banxico y Poppins'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git push origin HEAD:refs/heads/feat/banxico-figure-style
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
