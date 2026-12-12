@@ -28,3 +28,7 @@ Revisar visualmente cada salida antes de aprobar el PR, en especial leyendas ext
 ### Incidencia del primer bootstrap
 
 La ejecución [48917089186](https://github.com/heri-espino/Reto-Banxico-2027/actions/runs/48917089186) falló con código 2 al intentar instalar Miniforge en un directorio `miniconda3` no vacío. La CI Linux pasó. Se reemplazó el instalador incondicional por `.github/scripts/bootstrap-windows.ps1`, que reutiliza Conda cuando existe y evita sobrescribir instalaciones previas. El nuevo flujo debe superar las pruebas de Windows antes de publicar las exportaciones.
+
+### Incidencia del segundo bootstrap
+
+La ejecución [48922337236](https://github.com/heri-espino/Reto-Banxico-2027/actions/runs/48922337236) no llegó a ejecutar el script: `pwsh: command not found`. Se establece `shell: powershell` (Windows PowerShell 5.1), sin depender de PowerShell 7. Se agrega diagnóstico de versión, descarga compatible con PowerShell 5.1, UTF-8 con BOM en el script y escritura sin BOM en GITHUB_ENV. El entorno se ejecuta mediante su prefijo absoluto para no depender de la activación ni de PATH. La regeneración sigue condicionada a las pruebas.
