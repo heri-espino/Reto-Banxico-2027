@@ -1,5 +1,9 @@
 {
-  "pdf_pages": 23,
+  "pdf_measured_body_pt": 9.0,
+  "pdf_measured_graph_note_pt": 7.5,
+  "pdf_measured_footnote_pt": 7.5,
+  "possible_hyphenated_words": [],
+  "pdf_pages": 19,
   "pdf_fonts": [
     "RFWFSO+Poppins-Bold",
     "RFWFSO+Poppins-Regular",
@@ -101,36 +105,19 @@
       "page": 19,
       "folio_x": 489.0329895019531,
       "page_number_x": 550.7890014648438
-    },
-    {
-      "page": 20,
-      "folio_x": 50.400001525878906,
-      "page_number_x": 50.400001525878906
-    },
-    {
-      "page": 21,
-      "folio_x": 489.0329895019531,
-      "page_number_x": 551.26904296875
-    },
-    {
-      "page": 22,
-      "folio_x": 50.400001525878906,
-      "page_number_x": 50.400001525878906
-    },
-    {
-      "page": 23,
-      "folio_x": 489.0329895019531,
-      "page_number_x": 548.77099609375
     }
   ],
   "docx_columns": 2,
   "docx_font": "Poppins",
-  "docx_font_pt": 12,
+  "docx_font_pt": 9,
+  "note_font_pt": 7.5,
+  "caption_font_pt": 8,
+  "auto_hyphenation": false,
   "footnotes": 53,
   "svg_minimum": 63,
   "bytes": {
-    ".markdown": 52230,
-    ".docx": 1764613,
-    ".pdf": 1626564
+    ".markdown": 52292,
+    ".docx": 1765171,
+    ".pdf": 1621142
   }
 }
