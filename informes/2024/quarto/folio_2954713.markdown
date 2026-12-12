@@ -1,0 +1,619 @@
+---
+title: "Trabajo de investigación — Reto Banxico 2024"
+subtitle: "Folio 2954713 · edición histórica remaquetada"
+lang: es
+number-sections: true
+crossref:
+  fig-title: "Gráfica"
+  fig-prefix: "Gráfica"
+format:
+  docx:
+    reference-doc: referencia.docx
+  pdf:
+    documentclass: article
+    papersize: letter
+    fontsize: 12pt
+    geometry: margin=1in
+    linestretch: 2
+    pdf-engine: xelatex
+    fig-pos: H
+---
+
+
+# Entorno internacional
+
+## Evolución y perspectiva actual de la economía mundial
+
+En el transcurso de 2023, el crecimiento del Producto Interno Bruto (PIB) mundial fue de 3%, mientras que el de economías emergentes presentó un valor superior al de las avanzadas, con 4% y 1.5%, respectivamente[^1].
+
+A su vez, la resiliencia de la economía global se ve reforzada por el reciente aumento en las proyecciones de crecimiento por parte del Fondo Monetario Internacional (FMI), lo que refleja una perspectiva económica más optimista[^2]. Este ajuste se debe al gran dinamismo mostrado en Estados Unidos de América (EE.UU.) de la mano de las economías pertenecientes al grupo emergente (@fig-g01).
+
+![Mundial: Crecimiento del PIB — Variación anual en por ciento](../../../graficas/svg/g001_pib_mundial.svg){#fig-g01 width=82%}
+
+*a. e. / Cifras con ajuste estacional.*
+
+*Nota: Las líneas punteadas -- representan los pronósticos del FMI.*
+
+*Fuente: Elaboración propia con datos del World Economic Outlook (WEO).*
+
+Sin embargo, como consecuencia de las políticas monetarias restrictivas y los choques geopolíticos (Ucrania y Medio Oriente)[^3], los pronósticos continúan por debajo del promedio histórico observado en el periodo prepandémico[^4] (@fig-g02).
+
+![Pronósticos de crecimiento del PIB real — Variación anual en por ciento](../../../graficas/svg/g002_pronosticos_crecimiento_weo.svg){#fig-g02 width=82%}
+
+*1/ Los datos de 2023 corresponden a los estimados del Fondo*
+
+*Monetario Internacional publicados en el World Economic Outlook (WEO) de enero de 2024.*
+
+*Fuente: Elaboración propia con datos del FMI y WEO de octubre de 2023 y enero de 2024.*
+
+En el último trimestre de 2023, el PIB de los EE.UU. denotó ralentización económica, en particular, el aumento del 0.8% evidenció una desaceleración respecto al avance del 1.2% en el periodo precedente. La moderación en el ritmo de expansión se explica por las disminuciones en las contribuciones de acumulación de inventarios, en la inversión residencial y en el gasto público (@fig-g03). Esto incluso ante el notable aporte del consumo privado y las exportaciones netas.
+
+![EE.UU: PIB real y componentes — Variación trimestral en por ciento y — contribuciones en puntos porcentuales, a.e.](../../../graficas/svg/g003_pib_real_estados_unidos.svg){#fig-g03 width=82%}
+
+*a. e. / Cifras con ajuste estacional.*
+
+*Nota: Se acotó el rango de la gráfica para facilitar la lectura. El color gris en las barras indica que el rango del eje vertical no permite visualizarlas por completo, por lo que no se pueden mostrar las contribuciones de los componentes.*
+
+*Fuente: Elaboración propia con datos de Bureau of Economic Analysis.*
+
+En el mismo trimestre, la disminución en los rubros de minería, generación de electricidad y gas, aunado a la debilidad de la actividad manufacturera, causaron el decremento en la producción industrial de EE.UU. A pesar de ello, en enero de 2024, el rubro de electricidad y gas ha percibido repuntes, mientras que la producción industrial se ha mantenido estable (@fig-g04).
+
+![EE.UU: producción industrial — Promedio móvil de tres meses del índice enero 2019=100, a. e.](../../../graficas/svg/g004_produccion_industrial_estados_unidos.svg){#fig-g04 width=82%}
+
+*a. e. / Cifras con ajuste estacional.*
+
+*Fuente: Elaboración propia con datos de la Fed.*
+
+La fortaleza del mercado laboral estadounidense se manifestó con claridad en el último trimestre de 2023, periodo en el cual las cifras de empleo no agrícola registraron su aumento más significativo en el lapso de un año (@fig-g05).
+
+![EE.UU: Nómina no agrícola — Variación mensual en miles de empleos, a. e.](../../../graficas/svg/g005_nomina_no_agricola_estados_unidos.svg){#fig-g05 width=82%}
+
+*a. e. / Cifras con ajuste estacional.*
+
+*Nota: Se acotó el rango de la gráfica para facilitar la lectura. Las cifras que se muestran corresponden a los valores mínimo (abril de 2020 y máximo (junio de 2020) que no se visualizan en la gráfica.*
+
+*Fuente: Elaboración propia con datos de Bureau of Labor Statistics.*
+
+En la zona euro, el crecimiento económico se ha visto disminuido debido a los conflictos geopolíticos, la desconfianza de los consumidores y el aumento de la rigidez en las condiciones financieras[^5]. En el corto plazo se prevé que este debilitamiento no mejore significativamente, sin embargo, las encuestas a los especialistas registran un repunte en periodos posteriores[^6] (@fig-g06).
+
+![Zona del euro: Producto Interno Bruto real — Variación trimestral en por ciento, a. e.](../../../graficas/svg/g006_pib_zona_euro.svg){#fig-g06 width=82%}
+
+*a. e. / Cifras con ajuste estacional.*
+
+*Nota: Se acotó el rango de la gráfica para facilitar la lectura. La serie incluye a Croacia, economía que se incorporó a la zona del euro en enero de 2023.*
+
+*Fuente: Elaboración propia con datos de Eurostat.*
+
+## Mercados financieros internacionales
+
+En 2023, se detectó una tendencia decreciente en la mayoría de los precios internacionales de materias primas (Graficas 7,8,9 y 10). La disminución en los precios del petróleo fue influenciada por las expectativas de una demanda débil, incluso frente a los recortes de la Organización de Países Exportadores de Petróleo (OPEP+) y a la incertidumbre derivada del conflicto en Medio Oriente[^7]. Al mismo tiempo, los precios de los granos registraron una caída generalizada debido a la expansión de las exportaciones rusas, las altas proyecciones de cosecha y los precios competitivos impuestos por Ucrania, dados sus esfuerzos por la utilización efectiva de sus puertos marítimos[^8].
+
+El Banco Mundial había proyectado una disminución del 29% en los precios de los energéticos para 2023, seguida de una reducción adicional del 5% en el año subsiguiente[^9]. Sin embargo, hacia el cierre de 2023, la combinación de tensiones geopolíticas y la caída en los niveles de producción desencadenaron un incremento en los precios del petróleo[^10].
+
+![Precios del petróleo crudo — Dólares por barril](../../../graficas/svg/g007_precios_petroleo.svg){#fig-g07 width=82%}
+
+*Fuente: Elaboración propia con datos de U.S. Energy Information Administration y Banco de México.*
+
+![Precios de los granos — Índice 01/Enero/2019=100](../../../graficas/svg/g008_precios_maiz_trigo.svg){#fig-g08 width=82%}
+
+*Fuente: Elaboración propia con datos de Investing.*
+
+![Precios de metales seleccionados — Índice 01/Enero/2019=100](../../../graficas/svg/g009_materias_primas_metales.svg){#fig-g09 width=82%}
+
+*Fuente: Elaboración propia con datos de LSEG e Investing.com.*
+
+![Precios internacionales de gas natural — Dólares por millón de BTU](../../../graficas/svg/g010_precios_gas_natural.svg){#fig-g10 width=82%}
+
+*1/ Precio Spot del Gas Natural Henry Pub.*
+
+*2/ Dutch TTF.*
+
+*Fuente: Elaboración propia con datos de LSEG y U.S. Energy Information Administration (EIA).*
+
+En lo que respecta al mercado de renta variable internacional, los principales índices mostraron gran dinamismo en conjunto, a pesar de la volatilidad registrada. Desde finales de 2023 el índice S&P 500 ha mostrado un sostenido crecimiento[^11], lo cual se explica por las expectativas de un cambio de política monetaria favorable de la Reserva Federal de Estados Unidos de América (Fed), que afecta al desempeño de otros índices, y por el optimismo en el sector tecnológico[^12]. Además, el fenómeno alcista se relaciona con los cambios estructurales japoneses[^13] y la estabilidad de las tasas en la zona euro[^14] (@fig-g11). Aún así, existen preocupaciones de que los márgenes corporativos enfrenten desafíos a medida que la inflación disminuya[^15].
+
+![Índices accionarios: economías avanzadas — Índice 01/Ene/2019=100](../../../graficas/svg/g011_indices_bursatiles_internacionales.svg){#fig-g11 width=82%}
+
+*Fuente: Elaboración propia con datos de LSEG e Investing.com.*
+
+En el mercado de renta fija, los rendimientos de los bonos de economías avanzadas han disminuido, particularmente en los vencimientos más largos. A pesar de la constante caída en las tasas de interés, desde principios de 2024 se ha observado una tendencia ascendente, a raíz de que los inversionistas ajustaron sus expectativas sobre la magnitud y el ritmo de relajación monetaria impuesto por los bancos centrales[^16] (@fig-g12). Por otro lado, el diferencial de los bonos del Tesoro de EE.UU. se mantiene negativo en el corto y mediano plazo, y ligeramente positivo en el largo plazo.
+
+::: {#fig-g12 layout-ncol=2}
+![2 años](../../../graficas/svg/g013b_bonos_2_anios_economias_avanzadas.svg){#fig-g12a width=95%}
+
+![10 años](../../../graficas/svg/g013a_bonos_10_anios_economias_avanzadas.svg){#fig-g12b width=95%}
+
+Economías avanzadas: rendimientos de bonos — En por ciento
+:::
+
+*Fuente: Elaboración propia con datos de Investing.com.*
+
+![EE.UU: diferencial en los rendimientos de los bonos del tesoro — En por ciento](../../../graficas/svg/g014_diferenciales_curva_tesoro_estados_unidos.svg){#fig-g13 width=82%}
+
+*1/ Se refiere a la diferencia entre la tasa forward de 3 meses para 6 trimestres adelante menos la tasa de 3 meses actual, siguiendo la utilizada en Favara et al. (2016). “Recession Risk and the Excess Bond Premium”, FEDS Notes.*
+
+*Fuente: Elaboración propia con datos del Informe trimestral, octubre-diciembre 2023 del Banco de México. Fuente: Elaboración propia con datos del Informe trimestral, octubre-diciembre 2023 del Banco de México y la FRED.*
+
+A principios de 2023, el dólar estadounidense se empoderó frente a la gran mayoría de las divisas de economías avanzadas, aunque en noviembre de 2023 revirtió esta tendencia denotando depreciación[^17] (@fig-g14a). En cuanto a las economías emergentes, las divisas de este grupo de países se han fortalecido respecto al dólar[^18]. A pesar de ello, se ha revertido la tendencia y se ha observado una menor volatilidad en el mercado cambiario internacional (@fig-g14b).
+
+::: {#fig-g14 layout-ncol=2}
+![Economías avanzadas](../../../graficas/svg/g015a_tipo_cambio_economias_avanzadas.svg){#fig-g14a width=95%}
+
+![Economías emergentes](../../../graficas/svg/g015b_tipo_cambio_economias_emergentes.svg){#fig-g14b width=95%}
+
+Índice DXY y tipo de cambio nominal respecto al dólar — Índice 01/Ene/2019=100
+:::
+
+*1/ DXY: Índice del dólar estadounidense calculado por el intercontinental Exchange (ICE) como un promedio ponderado del tipo de cambio nominal de seis divisas: euro, yen japonés, libra esterlina, dólar canadiense, corona sueca y franco suizo.*
+
+*Fuente: Elaboración propia con datos de LSEG.*
+
+En la segunda mitad del 2023, el índice VIX experimentó una tendencia descendente, alcanzando niveles mínimos (prepandémicos). Posteriormente, a principios de 2024, se estabilizó con un ligero repunte. A pesar de este aumento, sigue manteniéndose en niveles de baja volatilidad, lo que se atribuye a una menor aversión al riesgo por parte de los inversores en EE.UU. (@fig-g15).
+
+![CBOE VIX: Índice de volatilidad implícita (Chicago Board Options Exchange) — En por ciento](../../../graficas/svg/g012_volatilidad_vix.svg){#fig-g15 width=82%}
+
+*Fuente: Elaboración propia con datos de la Federal Reserve Bank of St. Louis (FRED).*
+
+## Inflación, política monetaria y estabilidad financiera en los países avanzados y emergentes.
+
+La inflación en las principales economías avanzadas disminuyó considerablemente a lo largo de 2023, alcanzando los niveles más bajos en el periodo inflacionario. A pesar de ello, y resaltando el ligero repunte que se observó a principios de 2024, la inflación general se encuentra por encima de los objetivos de sus respectivos bancos centrales. Esto se debe principalmente a la persistencia en los servicios, que pertenecen al componente subyacente[^19] (Gráficas 16 y 17).
+
+![Economías avanzadas: inflación general anual — En por ciento](../../../graficas/svg/g016_inflacion_general_economias_avanzadas.svg){#fig-g16 width=82%}
+
+*1/Se refiere al deflactor del gasto en consumo personal.*
+
+*2/ Se emplea el índice armonizado.*
+
+*Fuente: Elaboración propia con datos del Bureau of Economic Analysis, Bureau of Labor Statistics, Eurostat, Banco de Japón, Oficina Nacional de Estadística del Reino Unido e Instituto de Estadística de Canadá.*
+
+![Economías avanzadas: inflación subyacente anual — En por ciento](../../../graficas/svg/g017_inflacion_subyacente_economias_avanzadas.svg){#fig-g17 width=82%}
+
+*1/Se refiere al deflactor del gasto en consumo personal.*
+
+*2/ Se emplea el índice armonizado.*
+
+*Fuente: Elaboración propia con datos del Bureau of Economic Analysis, Bureau of Labor Statistics, Eurostat, Banco de Japón, Oficina Nacional de Estadística del Reino Unido e Instituto de Estadística de Canadá.*
+
+De manera similar, la inflación en la mayoría de las economías emergentes se mantiene por encima de la meta, aunque los niveles actuales son inferiores a los registrados en el mes de septiembre de 2023 (@fig-g18).
+
+![Economías emergentes: inflación — general anual — En por ciento](../../../graficas/svg/g018_inflacion_economias_emergentes.svg){#fig-g18 width=82%}
+
+*Nota: Para el caso de los bancos centrales que no tienen objetivo puntual de inflación se presenta el punto medio de su intervalo o rango de tolerancia. Se acotó el rango de la gráfica para facilitar la lectura.*
+
+*Cifras correspondientes a la primera quincena de noviembre.*
+
+*Fuente: Elaboración propia con datos del Informe trimestral, octubre-diciembre 2023 del Banco de México.*
+
+Las tasas de interés de referencia de la mayoría de las economías avanzadas presentaron una caída en 2020, ya que se buscaba estimular la economía tras la crisis sanitaria global y la desaceleración de la economía mundial[^20]. No obstante, a principios de 2022 se optó por una política monetaria más restrictiva[^21], tendencia que ha persistido hasta inicios de 2024. En este punto, las economías más representativas mantienen su tasa de referencia: EE. UU en 5.375%[^22], zona euro en 4.5%[^23], Reino Unido en 5.25%[^24] y Canadá en 5%[^25] (@fig-g19).
+
+Después de 17 años de mantener una política de tasas de interés negativas, el Banco Central de Japón ha tomado la decisión de incrementar su tasa de interés en 10 puntos base. Este ajuste marca el fin de un prolongado período de tasas negativas y sitúa la nueva tasa entre el 0% y el 0.1%. Esta medida representa un cambio significativo en la política monetaria del país, reflejando posibles ajustes en respuesta a las condiciones macroeconómicas actuales[^26].
+
+![Economías avanzadas: tasas objetivo — En por ciento](../../../graficas/svg/g019_tasas_objetivo_internacionales.svg){#fig-g19 width=82%}
+
+*Fuente: Elaboración propia con datos del Bank for International Settlements (BIS).*
+
+A partir de mediados de 2023, el Índice de Condiciones Financieras de la Fed de Chicago a denotado un marcado relajamiento[^27], esto después de la incertidumbre y la variabilidad que se observó en el periodo 2022-2023 (@fig-g20).
+
+![Índice de Condiciones Financieras de la Fed de Chicago — Cifras en por ciento](../../../graficas/svg/g020_condiciones_financieras_internacionales.svg){#fig-g20 width=82%}
+
+*Fuente: Elaboración propia con datos de la FRED*
+
+El Índice de Estrés Financiero (FSI) alcanzó terreno positivo a principios de 2023, revirtiendo la tendencia a la baja y marcando el fin de un periodo caracterizado por una gran volatilidad y tendencias alcistas sostenidas durante el año previo. Luego, el índice experimentó una significativa disminución, adentrándose en niveles negativos[^28], esto refleja una marcada reducción en el estrés dentro de los mercados financieros internacionales. Es importante destacar que esta mejora se debe a la contribución de todas las variables analizadas, las cuales han colaborado para situar al índice en un nivel que sugiere una atmósfera de baja tensión financiera (@fig-g21).
+
+![FSI: índice de estrés de los mercados financieros internacionales — Cifras en por ciento](../../../graficas/svg/g021_estres_financiero_mundial.svg){#fig-g21 width=82%}
+
+*Fuente: Elaboración propia con datos de la Office of Financial Research (OFR).*
+
+# Entorno nacional
+
+## Evolución y perspectiva actual de la economía mexicana
+
+En 2023, el PIB de México experimentó un aumento del 3.2% en términos interanuales, lo cual se atribuye parcialmente a la mitigación de los impactos provocados por la crisis sanitaria global, la solidez económica de EE.UU. y el desarrollo en varios proyectos significativos de infraestructura pública[^29] (@fig-g22). No obstante, la economía mexicana mostró un crecimiento mínimo en el último trimestre del mismo año[^30].
+
+![Producto Interno Bruto 1/ — Variaciones trimestrales en por ciento e índice 2019-IV=100, a.e.](../../../graficas/svg/g022_pib_mexico.svg){#fig-g22 width=82%}
+
+*a. e. / Serie con ajuste estacional.*
+
+*1/ Se acotó la escala vertical de las gráficas para facilitar su lectura.*
+
+*Fuente: Elaboración propia con datos de INEGI.*
+
+A lo largo del 2023, el Indicador Global de la Actividad Económica (IGAE) continuó con una tendencia alcista; a excepción del último trimestre. En particular, las actividades primarias y secundarias se contrajeron 1.04% y 0.13% respecto al trimestre anterior, en el orden dado. En contraste, las actividades terciarias aumentaron 0.26% (Gráficas 23a y 23b). La disminución en el PIB mexicano en el último trimestre de 2023 fue consecuencia del decaimiento en los tres sectores de la actividad económica (@fig-g24).
+
+::: {#fig-g23 layout-ncol=2}
+![Total, actividades secundarias y actividades terciarias](../../../graficas/svg/g023a_igae_total_secundarias_terciarias.svg){#fig-g23a width=95%}
+
+![Actividades primarias](../../../graficas/svg/g023b_igae_actividades_primarias.svg){#fig-g23b width=95%}
+
+Indicador global de la actividad económica 1/ — Índice 2019=100, a. e.
+:::
+
+*a. e. / Serie con ajuste estacional y serie de tendencia. La primera se representa con la línea sólida y la segunda con la punteada.*
+
+*Fuente: Elaboración propia con datos de INEGI.*
+
+![Actividad Económica — Proporción del PIB/1](../../../graficas/svg/g024_pib_mexico_por_actividad.svg){#fig-g24 width=82%}
+
+*1/ Variación porcentual respecto al periodo inmediato anterior*
+
+*Fuente: Elaboración propia con datos de INEGI.*
+
+En relación con la posición cíclica de la economía, en 2023 la estimación de la brecha del producto se mantuvo estadísticamente no negativa, con una trayectoria ascendente. Esto sugiere la posibilidad de un incremento en las presiones inflacionarias asociadas[^31]. No obstante, debido a la ralentización de la economía en el periodo comprendido entre octubre y diciembre, se observó un cambio de tendencia (@fig-g25).
+
+![Estimación de la brecha del producto — Porcentaje del producto potencial, a. e.](../../../graficas/svg/g025_brecha_producto_mexico.svg){#fig-g25 width=82%}
+
+*a. e. / Cifras del PIB al cuarto trimestre de 2023 y del IGAE a diciembre de 2023. Intervalo de confianza de la brecha del producto calculado con un método de componentes no observados y estimación puntual de la brecha a partir de datos de Banco de México. Excluye servicios de apoyo a los negocios, manejo de desechos y de remediación.*
+
+*Fuente: Elaboración propia con datos de INEGI y del Informe trimestral, octubre-diciembre 2023 del Banco de México.*
+
+El mercado laboral permaneció sólido en 2023, pues destaca una trayectoria al alza en sus principales indicadores. No obstante, se ha observado cierta atonía en meses recientes (Gráficas 26 y 27)[^32]. Por su parte, la tasa de desocupación preserva una tendencia decreciente, con niveles históricamente bajos[^33] (@fig-g28).
+
+![Puestos de afiliados al IMSS, IGAE total y población ocupada — Índice 2019=100, a.e.](../../../graficas/svg/g026_puestos_trabajo_mexico.svg){#fig-g26 width=82%}
+
+*a. e. / Serie con ajuste estacional.*
+
+*1/ Permanentes y eventuales urbanos.*
+
+*Fuente: Elaboración propia con datos del Informe trimestral, octubre-diciembre 2023 del Banco de México.*
+
+![Tasa de participación laboral nacional 1/ — Por ciento, a. e.](../../../graficas/svg/g027_participacion_laboral_mexico.svg){#fig-g27 width=82%}
+
+*a. e./ Cifras con ajuste estacional.*
+
+*1/ Porcentaje de la Población Económicamente Activa (PEA) respecto de la de 15 y más años de edad.*
+
+*Fuente: Elaboración propia con datos del Informe trimestral octubre-diciembre 2023 del Banco de México.*
+
+![Tasa de desocupación — Por ciento, a. e.](../../../graficas/svg/g028_desocupacion_mexico.svg){#fig-g28 width=82%}
+
+*a. e./ Cifras con ajuste estacional.*
+
+*Fuente: Elaboración propia con datos del Informe trimestral, octubre-diciembre 2023 del Banco de México.*
+
+En cuanto a los indicadores salariales, en el cuarto trimestre de 2023 el salario promedio de la economía aumentó 12.3% a nivel interanual[^34]. Se ha observado un cambio de tendencia desde mediados de 2022, prolongándose hasta alcanzar máximos históricos en términos reales. Sin embargo, aunque el crecimiento del salario nominal continúa, la pendiente es menos pronunciada en comparación con la del crecimiento real (@fig-g29).
+
+![Indicadores salariales — Salario promedio de asalariados según la ENOE 1/](../../../graficas/svg/g029_salario_enoe.svg){#fig-g29 width=82%}
+
+*Fuente: Elaboración propia con datos del Informe trimestral, octubre-diciembre 2023 del Banco de México.*
+
+En lo que respecta a la oferta agregada, la construcción ha sido la industria con mayor auge después del fenómeno salubre de 2020, principalmente desde mediados de 2023. Esto se explica por el alto gasto en obras públicas, la entrada de inversión privada e incluso la llegada del huracán Otis[^35]. En contraste, el resto de las ramas productivas ha mantenido evolución ascendente, aunque suave. Empero, a finales de este mismo periodo, se resalta una ligera caída en todas las actividades (@fig-g30).
+
+Luego de cinco trimestres, el sector manufacturero se contrajo sustancialmente a finales del 2023. Lo anterior como efecto de la importante disminución en la producción de vehículos ligeros y los problemas productivos generados. Contrariamente, el resto de la actividad manufacturera continúa perdiendo dinamismo[^36] (@fig-g31).
+
+![Actividad industrial — Índice 2019=100, a.e.](../../../graficas/svg/g030_actividad_industrial_mexico.svg){#fig-g30 width=82%}
+
+*a. e./ Cifras con ajuste estacional.*
+
+*Fuente: Elaboración propia con datos del Informe trimestral, octubre-diciembre 2023 del Banco de México.*
+
+![Sector manufacturero 1/ — Índice 2019=100, a.e.](../../../graficas/svg/g031_sector_manufacturero_mexico.svg){#fig-g31 width=82%}
+
+*a. e./ Cifras con ajuste estacional.*
+
+*1/ Se acotó la escala vertical de la gráfica para facilitar su lectura.*
+
+*2/ Elaboración y desestacionalización del Banco de México con información de INEGI.*
+
+*Fuente: Elaboración propia con datos del Informe trimestral, octubre-diciembre 2023 del Banco de México.*
+
+Desde la perspectiva de la demanda agregada, en 2023 se registró un incremento en el consumo privado total de bienes, contrastando con una disminución en los servicios nacionales que se hizo más evidente en la segunda mitad del año. En cuanto a los determinantes del consumo, se destaca la clara tendencia al alza que mantuvo tanto la masa salarial real como el ingreso promedio (@fig-g32). Por el contrario, la población ocupada remunerada comenzó con una tendencia bajista, para posteriormente recuperarse a finales de ese mismo año (@fig-g33).
+
+![Determinantes del consumo: Masa salarial real total — Índice 2019=100, a.e. 1/](../../../graficas/svg/g033_masa_salarial_mexico.svg){#fig-g32 width=82%}
+
+*a.e. / Serie con ajuste estacional.*
+
+*Fuente: Elaboración propia con datos del Informe trimestral, octubre-diciembre 2023 del Banco de México.*
+
+![Consumo privado total y sus componentes — Índice 2019=100](../../../graficas/svg/g032_consumo_privado_mexico.svg){#fig-g33 width=82%}
+
+*a.e. / Serie con ajuste estacional.*
+
+*1/ Incluye bienes nacionales e importados.*
+
+*Fuente: Elaboración propia con datos del Informe trimestral, octubre-diciembre 2023 del Banco de México.*
+
+A comparación de la expansión registrada en 2023, en el periodo octubre-noviembre se observó una moderación en el ritmo de crecimiento de la inversión total. Esto se atribuye a una ralentización en el incremento de la inversión en construcción y a una disminución del ímpetu sobre el sector de maquinaria y equipo (@fig-g34).
+
+![Inversión y sus componentes — Índice 2019=100, a. e.](../../../graficas/svg/g034_inversion_fija_bruta_mexico.svg){#fig-g34 width=82%}
+
+*a.e. / Serie con ajuste estacional.*
+
+*Fuente: Elaboración propia con datos del Informe trimestral, octubre-diciembre 2023 del Banco de México.*
+
+En lo que respecta al comercio exterior y las interacciones financieras, la cuenta corriente registró un superávit superior al del año anterior, atribuible a una disminución en el déficit de la balanza comercial petrolera y al aumento en el superávit de la balanza comercial no petrolera, alcanzando niveles de -1.9% y 6.5% respectivamente. Como proporción del PIB, el superávit de la cuenta corriente alcanzó el 2.5%, en marcado contraste con el 0.5% observado en el cuarto trimestre de 2022 (@fig-g35 y 36).
+
+![Cuenta corriente y componentes — Proporción del PIB — índice 2019=100, a.e. 1/](../../../graficas/svg/g035_cuenta_corriente_mexico.svg){#fig-g35 width=82%}
+
+*Fuente: Elaboración propia con datos de INEGI.*
+
+![Balanza comercial de México — Millones de dólares](../../../graficas/svg/g036_balanza_comercial_mexico.svg){#fig-g36 width=82%}
+
+*Fuente: Elaboración propia con datos de INEGI.*
+
+En lo referente a la demanda externa, en 2023 se observó un comportamiento heterogéneo en los componentes que constituyen las exportaciones manufactureras. Por otro lado, en enero de 2024 se registró un decaimiento de 1.3% en el índice total respecto a octubre del año anterior, explicado por la reducción de 4.2% en el rubro automotriz contra un insignificante crecimiento de 0.4% en el no automotriz (@fig-g37).
+
+![Exportaciones manufactureras — Índice 2018=100](../../../graficas/svg/g037_exportaciones_manufactureras.svg){#fig-g37 width=82%}
+
+*a. e. / Serie con ajuste estacional.*
+
+*Fuente:  Elaboración propia con datos del Informe trimestral octubre-diciembre del Banco de México.*
+
+## Mercados financieros en México
+
+El flujo anual de las fuentes totales de recursos financieros experimentó un aumento moderado en el último trimestre de 2023, alcanzando un 7.8% del PIB, en comparación con el 7.5% registrado en el trimestre anterior. En particular, las fuentes internas siguieron evidenciando un crecimiento notable, y a su vez las fuentes externas, a pesar de permanecer en cifras negativas, revelaron una mejora con respecto al dato previamente observado (@fig-g38). Por otro lado, los usos de los recursos financieros al sector público registraron un flujo anual de 0.7 puntos porcentuales por debajo del observado en el trimestre previo, mientras que el nivel del sector privado se mantuvo en 2.5% (@fig-g39).
+
+![Fuentes de recursos financieros de la economía — Flujos anuales como porcentaje del PIB](../../../graficas/svg/g038_fuentes_financieras_mexico.svg){#fig-g38 width=82%}
+
+*p/ Cifras preliminares. Cifras promedio de 2010 a 2018.*
+
+*Fuente: Elaboración propia con datos del Banco de México.*
+
+![Uso de recursos financieros de la economía — Flujos anuales como porcentaje del PIB](../../../graficas/svg/g039_usos_recursos_financieros_mexico.svg){#fig-g39 width=82%}
+
+*p/ Cifras preliminares. Cifras promedio de 2010 a 2018.*
+
+*Fuente: Elaboración propia con datos del Banco de México.*
+
+En el mercado accionario mexicano, los principales índices mantuvieron niveles estables hasta la segunda mitad de 2023, momento en el que experimentaron un descenso significativo. Este declive se debió, en gran medida, a un aumento en la aversión al riesgo y a una toma de utilidades ante las ganancias obtenidas durante la primera mitad del año[^37]. A pesar de ello, los índices se recuperaron hasta alcanzar niveles máximos a principios del 2024 (@fig-g40).
+
+![Índices accionarios — Índice 01/Ene/2019=100](../../../graficas/svg/g040_indices_bursatiles_mexico.svg){#fig-g40 width=82%}
+
+*1/ Considera únicamente series accionarias de emisoras cuyo valor de mercado es superior a los 100 millones de dólares (mdd).*
+
+*Fuente: Elaboración propia con datos de S&P Dow Jones Indices.*
+
+El peso mexicano ha denotado marcada fortaleza, comenzó el año 2023 con tendencia apreciativa, para posteriormente revertirse en la segunda mitad del año mientras se encontraba en episodios de alta volatilidad. En el primer trimestre de 2024 retomó la trayectoria a la baja, operando en un rango entre los 16.79 y 17.35 pesos por dólar, a su vez, los especialistas mantienen estabilidad en las expectativas del tipo de cambio (Gráficas 41 y 42).
+
+La apreciación fue consecuencia de la conducción prudente de la política monetaria, el equilibrio de las cuentas externas, flujos significativos de remesas, una razón de deuda a PIB en niveles bajos en comparación con países con calificación soberana similar, el diferencial de tasas de interés frente a otras economías y la menor volatilidad del peso comparada con la observada en otras divisas[^38].
+
+![Tipo de cambio del peso mexicano — Pesos por dólar — Flujos anuales como porcentaje del PIB](../../../graficas/svg/g041_tipo_cambio_peso_dolar.svg){#fig-g41 width=82%}
+
+*Fuente: Elaboración propia con datos del Banco de México.*
+
+![Expectativas del tipo de cambio del peso mexicano: — Mes en curso — Pesos por dólar](../../../graficas/svg/g042_expectativas_tipo_cambio.svg){#fig-g42 width=82%}
+
+*Fuente: Elaboración propia con datos del Banco de México.*
+
+![](assets/expectativas-alternativa-2024.png){width=82%}
+
+*Gráfica complementaria sin numeración en el original (escala alternativa).*
+
+En cuanto al mercado de valores de deuda mexicano, en 2023, los rendimientos de los bonos de corto y largo plazo mantuvieron una trayectoria ascendente hasta noviembre, momento en el cual la tendencia se invirtió (@fig-g43 y 45). No obstante, hacia finales del año, se observó una recuperación al alza. Este patrón estuvo influenciado por el incremento en los rendimientos a largo plazo de los bonos en EE. UU.[^39] (Gráficas 45). La pendiente de la curva de rendimientos se mantiene negativa, con el diferencial más amplio, el de 30 a 5 años, acercándose al umbral de cero. (@fig-g44)
+
+![México: rendimiento de bonos a 3 años — En por ciento](../../../graficas/svg/g043_bonos_3_anios_mexico.svg){#fig-g43 width=82%}
+
+*Fuente: Elaboración propia con datos de Investing.*
+
+![México: diferencial en los rendimientos de los bonos — En puntos base](../../../graficas/svg/g045_diferenciales_bonos_mexico.svg){#fig-g44 width=82%}
+
+*Fuente: Elaboración propia con datos de Investing.*
+
+![México y EE.UU: rendimientos de bonos a 10 años — En por ciento](../../../graficas/svg/g044_bonos_10_anios_mexico_estados_unidos.svg){#fig-g45 width=82%}
+
+*Nota: Ver Anexo 5: Correlaciones entre los rendimientos de bonos a 10 años en México y EE. UU.*
+
+*Fuente: Elaboración propia con datos de Investing.*
+
+![México y EE.UU: correlación entre los rendimientos de bonos a 10 años — Ventanas móviles de 5 años](../../../graficas/svg/g046_correlacion_bonos_mexico_estados_unidos.svg){#fig-g46 width=82%}
+
+*Fuente: Elaboración propia con datos de Investing.*
+
+## Inflación, política monetaria y estabilidad financiera en México
+
+México experimentó una fase de desinflación a lo largo del 2023, marcada por una tendencia general a la baja en la variación del Índice Nacional de Precios al Consumidor (INPC), encontrándose significativamente por debajo de los máximos del episodio inflacionario, pero por encima del objetivo[^40]. No obstante, en noviembre de ese año, se observó un incremento significativo en la tasa de inflación general, que alcanzó el 4.88% interanual a inicios de 2024. Este repunte se atribuyó principalmente a choques de oferta que afectaron a la inflación no subyacente, en específico, surgió un aumento en los precios agropecuarios. A pesar de este incremento, el componente subyacente, que mejor refleja la tendencia inflacionaria a mediano plazo, mantuvo su descenso (@fig-g47 y 48).
+
+![Índice Nacional de Precios al Consumidor — Variación anual en por ciento](../../../graficas/svg/g047_inflacion_anual_mexico.svg){#fig-g47 width=82%}
+
+*Fuente: Elaboración propia con datos de INEGI.*
+
+![Índice Nacional de Precios al Consumidor — Incidencias anuales en puntos porcentuales](../../../graficas/svg/g048_incidencias_inflacion_mexico.svg){#fig-g48 width=82%}
+
+*Fuente: Elaboración propia con datos de INEGI.*
+
+En febrero, la situación se estabilizó y, tanto la inflación general como la no subyacente, mostraron una disminución, alineándose así con la tendencia descendente del componente subyacente, y registrando tasas del 4.40%, 3.67% y 4.64%, respectivamente.
+
+Por el lado del componente subyacente, la inflación de las mercancías ha mantenido una tendencia decreciente desde noviembre de 2022, registrando una tasa de 4.11% en febrero de 2024. Esta disminución se atribuye a la apreciación del tipo de cambio respecto al mismo mes del año anterior, así como a la disipación de los choques derivados de la crisis sanitaria y del conflicto en Ucrania[^41] (@fig-g48). No obstante, la inflación en los servicios persiste en un 5.3%, considerado un nivel elevado, sin señales de una clara tendencia descendente. Este fenómeno se relaciona con las presiones en los costos operativos y su traspaso a los precios al consumidor, impulsado por la recuperación de la demanda una vez terminado el aislamiento[^42] (@fig-g49).
+
+![Índice de precios de mercancías — Variación anual en por ciento](../../../graficas/svg/g049_precios_mercancias_mexico.svg){#fig-g49 width=82%}
+
+*Fuente: Elaboración propia con datos del Informe trimestral, octubre-diciembre 2023 del Banco de México.*
+
+![Índice de precios de servicios — Variación anual en por ciento](../../../graficas/svg/g050_precios_servicios_mexico.svg){#fig-g50 width=82%}
+
+*Fuente: Elaboración propia con datos del Informe trimestral, octubre-diciembre 2023 del Banco de México.*
+
+En cuanto al componente no subyacente, a mediados del año 2023 se observó un aumento en los precios agropecuarios, energéticos y de tarifas autorizadas por el gobierno; sin embargo, a principios del 2024 revirtió la tendencia y se estableció en un nivel de 3.67% (@fig-g51).
+
+![Índice de precios no subyacente — Variación anual en por ciento](../../../graficas/svg/g051_inflacion_no_subyacente_mexico.svg){#fig-g51 width=82%}
+
+*Fuente: Elaboración propia con datos de INEGI.*
+
+Las tasas de objetivo de México y EE.UU. se encuentran en niveles restrictivos (11.00% y 5.50% respectivamente). Desde mayo de 2023, al igual que la Fed, Banco de México (Banxico) había mantenido la tasa de referencia constante; sin embargo, el banco central mexicano implementó el primer recorte de tasas en marzo de 2024 (@fig-g52 y 53).
+
+![México y EE.UU: tasa objetivo — Cifras en por ciento](../../../graficas/svg/g052_tasas_objetivo_mexico_estados_unidos.svg){#fig-g52 width=82%}
+
+*Fuente: Elaboración propia con datos del Banco de México y de la FRED.*
+
+![México y EE.UU: Diferencial de tasas de interés — Cifras en por ciento](../../../graficas/svg/g053_diferencial_tasas_objetivo_mexico_estados_unidos.svg){#fig-g53 width=82%}
+
+*Fuente: Elaboración propia con datos del Banco de México y de la FRED.*
+
+La brecha entre la tasa de inflación y la tasa objetivo se empezó a ampliar desde finales de 2022. Es destacable la gran apertura que se observa entre la tasa objetivo y la inflación en términos interanuales (@fig-g54).
+
+![Tasa objetivo e inflación — En por ciento](../../../graficas/svg/g054_tasa_objetivo_e_inflacion_mexico.svg){#fig-g54 width=82%}
+
+*1/ Mensualizada utilizando el último dato de cada mes.*
+
+*Fuente: Elaboración propia con datos del Banco de México.*
+
+Durante el año 2023, la tasa real ex-ante experimentó un aumento sostenido, alcanzando nuevos niveles máximos y manteniéndose dentro de un rango restrictivo, es decir, por encima de la tasa neutral de corto plazo en el largo plazo[^43]. Este incremento ha persistido, alcanzando un nuevo máximo del 7.47% en febrero de 2024 (@fig-g55).
+
+![Tasa real ex-ante de corto plazo e intervalo estimado para la tasa neutral real de corto plazo en el largo plazo — Por ciento anual](../../../graficas/svg/g055_tasa_real_ex_ante_mexico.svg){#fig-g55 width=82%}
+
+*1/ La línea punteada, ubicada en 2.6% corresponde al punto medio del intervalo estimado para la tasa neutral de corto plazo en términos reales, el cual va de 1.8 a 3.4%.*
+
+*El área sombreada representa al intervalo de confianza.*
+
+*Fuente: Elaboración propia con datos de INEGI y del Banco de México.*
+
+En octubre de 2023 el Índice de Estrés de Mercados Financieros (IEMF) registró crecimiento, contrarrestando la tendencia decreciente observada en periodos anteriores. Esto se atribuye a una intensificación de la volatilidad en los mercados de deuda y cambiario, causada por las expectativas de tasas altas de interés a largo plazo y agudizada por el conflicto bélico en Medio Oriente[^44].  Sin embargo, en noviembre este fenómeno se atenúo, evidenciando una reducción del índice (@fig-g56).
+
+![Índice de estrés de los mercados financieros (IEMF) — Nivel de estrés 2020-2023](../../../graficas/svg/g056_estres_financiero_mexico.svg){#fig-g56 width=82%}
+
+*Cifras al 30 de noviembre de 2023*
+
+*Fuente: Elaboración propia con datos del Reporte de estabilidad financiera a diciembre 2023 del Banco de México.*
+
+Las condiciones financieras en México se mantuvieron menos restrictivas en 2023 en comparación con el año anterior, resaltando un ambiente más relajado tanto en el mercado de deuda como en el de riesgo país. No obstante, en el último trimestre, el índice de Condiciones Financieras cambió su trayectoria ascendente debido a un endurecimiento en las variables macroeconómicas y en el mercado accionario[^45] (@fig-g57).
+
+![Índice de Condiciones Financieras — Desviaciones estándar](../../../graficas/svg/g057_condiciones_financieras_mexico.svg){#fig-g57 width=82%}
+
+*Cifras a noviembre de 2023*
+
+*Fuente: Elaboración propia con datos del Banco de México.Fuente: Elaboración propia con datos del Reporte de estabilidad financiera a diciembre 2023 del Banco de México.*
+
+La calificación de México se encuentra en perspectiva estable por encima del grado de inversión (marzo de 2023), a pesar de que se espera que el déficit presupuestario disminuya 5% para el presupuesto de 2025, esta categoría se le atribuye a su prudente marco macroeconómico, finanzas externas estables y robustas, y a una trayectoria de deuda en proporción al PIB proyectada para mantenerse por debajo de la mediana de las economías con calificación similar[^46].
+
+En el último año, Petróleos Mexicanos (Pemex) experimentó reducciones en su calificación crediticia; Fitch Ratings le rebajó un nivel (BB- a B+) manteniendo la perspectiva estable, mientras que Moody's le disminuyó dos niveles (B1 a B3) con una perspectiva negativa[^47]. En contraste, Standard and Poor’s (S&P) lo mantiene en perspectiva estable anclado al grado de inversión del soberano (@fig-g58).
+
+![Evolución de la calificación crediticia en moneda extranjera — de México y Pemex 1/ — Escala de Fitch, S&P y Moody’s](../../../graficas/svg/g058_calificaciones_crediticias_mexico.svg){#fig-g58 width=82%}
+
+*Cifras a febrero de 2024.*
+
+*1/ Las áreas verdes denotan las calificaciones que se incluyen dentro del grado de inversión, mientras que las áreas rojas se refieren a las calificaciones crediticias con grado especulativo.*
+
+*Fuente: Elaboración propia con datos de la Escala de Fitch, S&P y Moody’s*
+
+![Pronóstico de la inflación general mensual — Variación interanual en por ciento](../../../graficas/svg/g059_var_inflacion_mexico.svg){#fig-g59 width=82%}
+
+*Nota: El área sombreada representa el intervalo de confianza con sus respectivos niveles.*
+
+*Fuente: Elaboración propia con datos de INEGI y del Banco de México. Ver Anexo 1*
+
+![Modelo de cambio de régimen para la inflación general mensual — Régimen de media y varianza relativamente bajas](../../../graficas/svg/g060_regimenes_inflacion_mexico.svg){#fig-g60 width=82%}
+
+*Fuente: Elaboración propia a partir de datos de INEGI. Ver Anexo 4.*
+
+Los pronósticos de inflación general interanual realizados con base en un modelo de Vectores Autorregresivos (VAR)[^48] indican una trayectoria descendente para el horizonte de pronóstico, culminando en una convergencia en el objetivo de inflación para el primer trimestre de 2025. También, mediante un modelo Autorregresivo de Cambio de Régimen de Markov (MS-AR)[^49] es posible afirmar que se ha regresado a un régimen de media y varianza relativamente bajas.
+
+El efecto que tienen las medidas de política monetaria sobre la inflación no es directo ni instantáneo; en su lugar, este impacto se produce a través de varios canales de transmisión y se manifiesta con un cierto retraso, para ello se realizó un Modelo Macroeconómico de Pequeña Escala para la Economía Mexicana[^50], en específico, para estudiar la interacción entre las principales variables macroeconómicas en respuesta a distintos tipos de choques.
+
+# Política monetaria
+
+En el balance de riesgos se identifican los siguientes factores que influyen en la inflación y en la actividad económica[^51]:
+
+Se consideran los siguientes riesgos a los que está sujeta la inflación: Al alza: i) relajación anticipada de la política monetaria, ii) aumento en el gasto público debido a los periodos electorales a nivel global, iii) un escalamiento en los conflictos geopolíticos, iv) persistencia de la inflación subyacente en niveles elevados, v) depreciación cambiaria. A la baja: i) un crecimiento económico menor a lo esperado de México o EE.UU, ii) niveles bajos en el tipo de cambio respecto al mismo mes del año anterior.
+
+Para la actividad económica se destacan los siguientes riesgos: A la baja: i) un crecimiento económico menor a lo esperado de México o EE.UU, ii) un escalamiento en los conflictos geopolíticos, iii) degradaciones no esperadas en las calificaciones crediticias para el soberano o Pemex, iv) políticas monetarias restrictivas. Al alza: i) un crecimiento económico mayor a lo esperado de México o EE.UU, ii) aumento en el gasto público debido a los periodos electorales a nivel global.
+
+Se reconoce el proceso desinflacionario en el país y se espera converger a la inflación objetivo dentro del horizonte de pronóstico, esto ante la postura de política monetaria y la mitigación de los choques derivados de la pandemia y de los conflictos geopolíticos. La política monetaria que se ha mantenido ha sido la correcta; sin embargo, el balance de riesgos para la inflación se mantiene sesgado al alza, mientras que el de la actividad económica se mantiene sesgado a la baja. Es aconsejable vigilar estrechamente las presiones inflacionarias, así como todos los factores que inciden en la trayectoria prevista para la inflación y en sus expectativas.
+
+Con base en el análisis de los determinantes de la inflación a corto y largo plazo, tanto a nivel internacional como nacional, se sugiere una reducción de la Tasa de Interés Interbancaria a un día en 25 puntos base, para situarla en un valor de 10.75%. Este ajuste busca preservar el poder adquisitivo de la moneda[^52], en un contexto de inflación baja y estable, preservando la estabilidad financiera.
+
+Con base en el análisis de los determinantes de la inflación a corto y largo plazo, tanto a nivel internacional como nacional, se sugiere mantener la Tasa de Interés Interbancaria a un día en un valor de 11.00%. Esta decisión busca preservar el poder adquisitivo de la moneda[^53], en un contexto de inflación baja y estable, preservando la estabilidad financiera.
+
+[^1]: Fondo Monetario Internacional (2023a).
+
+[^2]: El FMI actualizó sus pronósticos de crecimiento mundial a 3.1% para el 2024 y 3.2% para el 2025 respectivamente (Fondo Monetario Internacional, 2024).
+
+[^3]: Organización del Tratado del Atlántico Norte (2024)
+
+[^4]: Se define como prepandemia al periodo previo a la crisis sanitaria por COVID-19, declarada como estado de emergencia de salud pública de interés internacional el 30 de enero de 2020 (OMS, 2020).
+
+[^5]: El PIB se contrajo 0.1% en el tercer trimestre de 2023, además la variación de este indicador fue de 0.0% en el último trimestre (Banco Central Europeo, 2024).
+
+[^6]: Esto asumiendo que la inflación sigue disminuyendo mientras que los salarios sigan creciendo, por lo tanto, los ingresos reales se recuperarían apoyando el crecimiento económico (Banco Central Europeo, 2024).
+
+[^7]: Petróleos Mexicanos (2024).
+
+[^8]: Food and Agriculture Organization (2024).
+
+[^9]: Las proyecciones asumen que un conflicto contenido tendría mínimo impacto en los precios de las materias primas (World Bank, 2023)
+
+[^10]: Banco de México (2024).
+
+[^11]: Desde 1957, el S&P 500 no registraba un nuevo máximo (Standard and Poor’s, 2024).
+
+[^12]: Se espera que las ganancias del S&P 500 aumenten 8.8% con respecto al año anterior (Bloomberg, 2024).
+
+[^13]: La transición a una economía inflacionaria tras años de deflación y las reformas sobre la gobernanza corporativa (Goldman Sachs, 2024).
+
+[^14]: European Central Bank (2024).
+
+[^15]: J. P. Morgan (2023).
+
+[^16]: En octubre se observó un nivel máximo de los rendimientos de los bonos del Tesoro de EE.UU (5%),  para después descender. No obstante, está volviendo a mostrar un comportamiento alcista. (Fondo Monetario Internacional, 2024).
+
+[^17]: La depreciación se debió a un ligero apretamiento en las condiciones financieras (Banco de México, 2023).
+
+[^18]: Al comparar sus niveles actuales con los de finales de septiembre, es posible observar que las divisas del grupo emergente se han fortalecido ante un sentimiento de menor aversión al riesgo (Banco de México, 2024).
+
+[^19]: Banco de México (2024).
+
+[^20]: Federal Reserve (2020)
+
+[^21]: Debido a presiones inflacionarias por los cuellos de botella en la producción, la recomposición del gasto hacia mercancías, los elevados precios de alimentos y energéticos, y la recuperación de algunos servicios Banco de México (2022).
+
+[^22]: Federal Reserve (2024).
+
+[^23]: Banco Central Europeo (2024).
+
+[^24]: Bank of England (2024).
+
+[^25]: Bank of Canada (2024).
+
+[^26]: Se evaluó el ciclo virtuoso entre salarios y precios, y se consideró que se percibe la posibilidad de alcanzar el objetivo de estabilidad de precios del 2% de manera sostenible y estable, afirmando que las tasas de interés negativas han cumplido su función (Banco Central de Japón, 2024).
+
+[^27]: El apretamiento-relajamiento se define a partir de que tan cercano al cero se encuentre el índice (FRED, 2024).
+
+[^28]: Un FSI negativo señala que los indicadores sugieren que el nivel es menor al promedio ponderado, lo que se interpreta como una falta de estrés (Office of Financial Research, 2024).
+
+[^29]: Banco de México (2024)
+
+[^30]: De acuerdo con el INEGI (2024), el PIB de México registró una variación trimestral ajustada por estacionalidad de 0.08% en el último trimestre del 2023. En cuanto a la actividad económica, se registró una disminución en las actividades secundarias del 0.13% y un aumento en los servicios de 0.26%.
+
+[^31]: Ver Anexo 2: Producto Potencial y Brecha del Producto.
+
+[^32]: La tasa de participación en el último trimestre de 2023 fue de 60.2%, mientras que en el tercero fue de 60.4%.
+
+[^33]: El estancamiento se ha observado desde el segundo trimestre de 2023. El último dato registrado (cuarto trimestre de 2023) indica una tasa de desocupación del 2.8% y 2.9%, para hombres y mujeres, respectivamente.
+
+[^34]: Encuesta Nacional de Ocupación y Empleo (INEGI,2024).
+
+[^35]: Reporte de economías regionales octubre-diciembre 2023 (Banco de México, 2024).
+
+[^36]: La debilidad manufacturera de EE. UU. es la principal razón (Banco de México, 2024).
+
+[^37]: Banco de México (2023).
+
+[^38]: Banco de México (2023).
+
+[^39]: Ver Anexo 5: Correlaciones entre los rendimientos de bonos a 10 años en México y Estados Unidos de América
+
+[^40]: Ver Anexo 4: Estimación de un modelo de cambio de régimen en la inflación
+
+[^41]: Banco de México (2024)
+
+[^42]: Banco de México (2024)
+
+[^43]: El incremento se debe al ajuste a la baja en la media de las expectativas de especialistas del sector privado, con un nivel dentro del intervalo de variabilidad establecido por el Banco de México; es decir, más/menos un punto porcentual alrededor de la meta de 3 por ciento (Banco de México, 2024).
+
+[^44]: (Banco de México, 2023)
+
+[^45]: La tendencia se explica por los conflictos geopolíticos en medio oriente, mismos que desembocaron en una mayor volatilidad en los mercados (Banco de México, 2023).
+
+[^46]: S&P Global Ratings (2024) y Fitch Ratings (2023).
+
+[^47]: Moody's (2024) ajusta su suposición sobre el apoyo gubernamental de “Alto” a “Muy alto”, resaltando cambios en las proyecciones fiscales del gobierno mexicano. Se anticipa un incremento en el déficit fiscal, atribuido principalmente al aumento en el gasto social, los costos de endeudamiento persistentemente altos y una inversión elevada en proyectos insignia.
+
+[^48]: Ver Anexo 1: Pronóstico de la inflación mensual en el corto plazo.
+
+[^49]: Ver Anexo 4: Estimación de un modelo de cambio de régimen en la inflación
+
+[^50]: Ver Anexo 3: Modelo Macroeconómico de Pequeña Escala para la Economía Mexicana.
+
+[^51]: Ver Anexo 6: Balance de riesgos
+
+[^52]: El Banco de México tendrá por finalidad proveer a la economía del país de moneda nacional. En la consecución de esta finalidad tendrá como objetivo prioritario procurar la estabilidad del poder adquisitivo de dicha moneda. (Banco de México,2014)
+
+[^53]: El Banco de México tendrá por finalidad proveer a la economía del país de moneda nacional. En la consecución de esta finalidad tendrá como objetivo prioritario procurar la estabilidad del poder adquisitivo de dicha moneda. (Banco de México,2014)
