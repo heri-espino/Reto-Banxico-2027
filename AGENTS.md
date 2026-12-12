@@ -37,3 +37,7 @@ MPLBACKEND=Agg python -m unittest discover -s tests -v
 ```
 
 Para cambios de figuras, ejecuta primero el identificador afectado con `python -m retobanxico.graficas ID --salida DIRECTORIO` en un directorio temporal. Revisa el PDF y el SVG antes de actualizar los archivos de publicación. En la entrega indica qué verificaste y qué decisiones afectan los resultados.
+
+## Estilo de gráficas
+
+Usa el contexto y la normalización de `src/retobanxico/graficas/estilo.py` mediante la API del catálogo; consulta [la guía de estilo](docs/estilo-graficas.md). Ejecuta `python -m retobanxico.graficas.fuentes` para instalar Poppins antes de verificar. No cambies datos, modelos ni identificadores para un ajuste editorial; conserva las excepciones de ejes justificadas. No ejecutes workflows de contribuciones externas en runners propios.

@@ -30,6 +30,7 @@ El entorno preferido es Conda `retobanxico` con Python 3.13. Ejecuta estos coman
 ```bash
 conda env create --file environment.yml
 conda activate retobanxico
+python -m retobanxico.graficas.fuentes
 ```
 
 [`environment.yml`](environment.yml) instala el paquete en modo editable, JupyterLab y las herramientas de verificación. Para actualizar un entorno que ya existe, usa `conda env update --file environment.yml`.
@@ -51,3 +52,7 @@ La última orden reconstruye el catálogo completo con los CSV incluidos. La sal
 Para trabajar en Jupyter, ejecuta `jupyter lab` en el mismo entorno y abre [los cuadernos](notebooks/).
 
 Consulta [CONTRIBUTING.md](CONTRIBUTING.md) para incorporar gráficas y mantener actualizados sus archivos publicados.
+
+## Estilo editorial y runner
+
+Las figuras del catálogo usan [el estilo inspirado en Banxico](docs/estilo-graficas.md). Instala Poppins antes de generar figuras, también si utilizas pip. El flujo específico de Windows inicializa el entorno y valida el catálogo sin permisos de administrador.

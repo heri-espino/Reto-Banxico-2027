@@ -1,0 +1,26 @@
+# Estilo editorial de gráficas
+
+Referencia: Banco de México, Informe Trimestral enero–marzo de 2026, gráfica de indicadores PMI en página impresa 5 (página PDF 17). El PDF usa Calibri; por solicitud del equipo se adopta Poppins de Google Fonts. Los colores de referencia observados incluyen negro, azul y rojo primarios, verde #00B050, violeta #7030A0 y azul #0070C0. Los ejes tienen trazos de aproximadamente 0.75 pt y las series de aproximadamente 1 pt.
+
+- Sin cuadrícula; fondo blanco; spines izquierdo e inferior, salvo ejes secundarios o ejes ocultos deliberadamente.
+- Ticks exteriores. Se alinean los extremos automáticos de escalas numéricas lineales a los ticks principales cuando es razonable; fechas con corte real, categorías, ejes compartidos, escalas no lineales y límites explícitos conservan sus dominios.
+- No se interpolan ni suavizan las series. Conservar discontinuidades, guiones, marcas, etiquetas, unidades, intervalos y colores semánticos. La paleta se aplica a series por defecto y normaliza algunos colores heredados; paletas de bandas y colores explícitos especiales se conservan. Las leyendas no tienen marco; el emplazamiento heredado se conserva para evitar oclusión y preservar composiciones multipanel.
+- Poppins Regular/Bold/Italic/BoldItalic: descarga desde una revisión fija de Google Fonts, validada por huella Git, con licencia OFL en caché local. No se instala a nivel del sistema. Los SVG mantienen texto como contornos vectoriales y los PDF incrustan fuentes TrueType.
+- Se aplican los cambios a todas las salidas a través de crear_figuras/exportar_figuras. Los módulos históricos de archivo/2024 no se modifican.
+
+## Bootstrap y reproducción
+
+El workflow dedicado de Windows usa las etiquetas self-hosted, Windows, X64, reto-banxico. Instala o actualiza Conda y el paquete editable, registra Poppins y comprueba el entorno. El workflow de regeneración llama al bootstrap y ejecuta pruebas antes de regenerar las figuras publicadas. No se ejecuta para pull requests externos. Las salidas se publican como artefacto de Actions y se versionan en la rama de trabajo cuando se habilita la publicación. El runner se selecciona por etiquetas, no por el nombre de la máquina.
+
+Localmente:
+
+```sh
+conda env create -f environment.yml
+conda activate retobanxico
+python -m retobanxico.graficas.fuentes
+ruff check src tests
+python -m unittest discover -s tests -v
+python -m retobanxico.graficas
+```
+
+Revisar visualmente cada salida antes de aprobar el PR, en especial leyendas extensas, ejes dobles, fechas parciales, barras, rupturas de eje y paneles de modelos. La equivalencia estilística con el informe es aproximada, no una reproducción exacta de la composición tipográfica ni un cambio de metodología.
