@@ -4,7 +4,7 @@ $cache = Join-Path $env:USERPROFILE '.cache\retobanxico\poppins\7dc16b7de42db624
 $dest = Join-Path $env:LOCALAPPDATA 'Microsoft\Windows\Fonts'
 New-Item -ItemType Directory -Force $dest | Out-Null
 $key = 'HKCU:\Software\Microsoft\Windows NT\CurrentVersion\Fonts'
-New-Item -Path $key -Force | Out-Null
+if (-not (Test-Path $key)) { New-Item -Path $key | Out-Null }
 $names = @{
     'Poppins-Regular.ttf' = 'Poppins Regular (TrueType)'
     'Poppins-Bold.ttf' = 'Poppins Bold (TrueType)'

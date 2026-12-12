@@ -192,9 +192,15 @@ def prepare(fmt):
         block = "\n\n".join(line.strip()[1:-1] for line in match[0].splitlines() if line.strip())
         if fmt == "docx":
             return '::: {custom-style="Graph Note"}\n' + block + "\n:::\n\n"
-        return "\\begin{graphnote}\n\n" + block + "\n\n\\end{graphnote}\n\n"
+        return "```{=latex}\n\\begin{graphnote}\n```\n\n" + block + "\n\n```{=latex}\n\\end{graphnote}\n```\n\n"
     # Las notas extraídas del Word histórico son párrafos completos en cursiva.
     source = re.sub(r"(?m)(?:^\*[^*\n][^\n]*\*\n(?:\n|$))+", notes, source)
+    if fmt == "pdf":
+        parts = re.split(r"(?m)(?=^# )", source)
+        if len(parts) > 2:
+            source = parts[0] + parts[1] + "".join(
+                "```{=latex}\n\\clearpage\n```\n\n" + part for part in parts[2:]
+            )
     for path in re.findall(r"!\[[^\]]*\]\(([^)]+)\)", source):
         if not (HERE / path).is_file():
             raise FileNotFoundError(path)

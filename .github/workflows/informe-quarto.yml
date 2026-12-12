@@ -10,7 +10,7 @@ permissions:
   contents: write
 concurrency:
   group: estilo-banxico-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   informe:
     if: github.repository == 'heri-espino/Reto-Banxico-2027' && github.ref == 'refs/heads/feat/banxico-figure-style'
