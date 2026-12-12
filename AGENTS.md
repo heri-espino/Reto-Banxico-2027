@@ -41,3 +41,7 @@ Para cambios de figuras, ejecuta primero el identificador afectado con `python -
 ## Estilo de gráficas
 
 Usa el contexto y la normalización de `src/retobanxico/graficas/estilo.py` mediante la API del catálogo; consulta [la guía de estilo](docs/estilo-graficas.md). Ejecuta `python -m retobanxico.graficas.fuentes` para instalar Poppins antes de verificar. No cambies datos, modelos ni identificadores para un ajuste editorial; conserva las excepciones de ejes justificadas. No ejecutes workflows de contribuciones externas en runners propios.
+
+## Informe Quarto
+
+Para maquetación del informe histórico consulta `informes/2024/quarto/README.md`. El Markdown es fuente única; `preparar.py`, `estilo.tex` y `finalizar_word.py` definen la presentación. No reescribir análisis para cambios editoriales. Verificar los archivos generados y conservar ambos formatos en Git.

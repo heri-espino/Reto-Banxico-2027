@@ -4,3 +4,7 @@ folio_2954713_files/
 *.log
 *.tex
 *.aux
+
+fonts/
+qa/*.png
+*.out

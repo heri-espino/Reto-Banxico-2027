@@ -32,6 +32,7 @@ title: "Trabajo de investigación — Reto Banxico 2024"
 subtitle: "Folio 2954713 · edición histórica remaquetada"
 lang: es
 number-sections: true
+fig-cap-location: top
 crossref:
   fig-title: "Gráfica"
   fig-prefix: "Gráfica"
@@ -40,11 +41,24 @@ format:
     reference-doc: referencia.docx
   pdf:
     documentclass: article
+    classoption: [twocolumn, twoside]
     papersize: letter
     fontsize: 12pt
-    geometry: margin=1in
-    linestretch: 2
+    geometry:
+      - inner=0.70in
+      - outer=0.70in
+      - top=0.95in
+      - bottom=0.85in
+      - headheight=16pt
+    linestretch: 1
     pdf-engine: xelatex
+    mainfont: Poppins-Regular.ttf
+    mainfontoptions:
+      - Path=fonts/
+      - BoldFont=Poppins-Bold.ttf
+      - ItalicFont=Poppins-Italic.ttf
+      - BoldItalicFont=Poppins-BoldItalic.ttf
+    include-in-header: estilo.tex
     fig-pos: H
 ---
 """
