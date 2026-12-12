@@ -1,12 +1,11 @@
 """Estilo editorial inspirado en el Informe Trimestral enero–marzo de 2026."""
 
 import matplotlib as mpl
-import numpy as np
 from cycler import cycler
 from matplotlib.colors import to_hex
 from matplotlib.text import Text
-from matplotlib.ticker import AutoLocator, MaxNLocator
 
+from .ejes import aplicar_ejes
 from .fuentes import registrar
 
 PALETA = (
@@ -59,34 +58,6 @@ def contexto():
     return mpl.rc_context(PARAMETROS)
 
 
-def _extremos(ax, eje):
-    """Alinea extremos automáticos de ejes lineales numéricos a ticks principales.
-
-    No altera límites deliberados, fechas, categorías, escalas logarítmicas
-    ni ejes compartidos: esos casos conservan su dominio original.
-    """
-    axis = ax.xaxis if eje == "x" else ax.yaxis
-    get_lim = ax.get_xlim if eje == "x" else ax.get_ylim
-    set_lim = ax.set_xlim if eje == "x" else ax.set_ylim
-    auto = ax.get_autoscalex_on() if eje == "x" else ax.get_autoscaley_on()
-    compartidos = ax.get_shared_x_axes() if eje == "x" else ax.get_shared_y_axes()
-    if (not auto or axis.get_scale() != "linear" or axis.get_units() is not None
-            or axis.get_converter() is not None
-            or not isinstance(axis.get_major_locator(), (AutoLocator, MaxNLocator))
-            or len(compartidos.get_siblings(ax)) > 1):
-        return
-    lo, hi = get_lim()
-    if not np.isfinite([lo, hi]).all() or lo >= hi:
-        return
-    ticks = np.asarray(axis.get_major_locator().tick_values(lo, hi))
-    inferiores = ticks[ticks <= lo]
-    superiores = ticks[ticks >= hi]
-    if inferiores.size and superiores.size:
-        nuevo = (inferiores[-1], superiores[0])
-        if nuevo[1] - nuevo[0] <= 1.5 * (hi - lo):
-            set_lim(nuevo)
-
-
 def aplicar(figura):
     """Normaliza artistas de figuras heredadas sin cambiar datos ni modelos."""
     registrar()
@@ -130,8 +101,7 @@ def aplicar(figura):
                 color = to_hex(parche.get_facecolor())
                 if color in COLORES:
                     parche.set_facecolor(COLORES[color])
-        _extremos(ax, "x")
-        _extremos(ax, "y")
+        aplicar_ejes(ax)
     for texto in figura.findobj(match=Text):
         texto.set_fontfamily("Poppins")
     return figura

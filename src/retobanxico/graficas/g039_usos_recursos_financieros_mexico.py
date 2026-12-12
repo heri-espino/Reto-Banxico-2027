@@ -93,32 +93,11 @@ def crear(datos=DATOS_2024):
     plt.text(8.85, 8.3, "7.5")
     plt.text(9.85, 8.3, "7.8")
 
-    ax.set_xticks([])
-    ax.set_xticklabels([])
-
+    ax.set_xticks(np.arange(len(x)), ["2010–\n2018", "", "2019\nT4", "2020\nT4", "2021\nT4", "2022\nT4", "", "2023\nT1", "2023\nT2", "2023\nT3", "2023\nT4"])
+    ax.set_xlim(-.5, len(x) - .5)
     plt.text(-0.3, -1.7, "Prom.")
-
     plt.text(7.9, 11.8, "♦", fontsize=18)
     plt.text(8.4, 11.9, "Total")
-
-    plt.text(
-        -0.6,
-        -2.11,
-        "  ╻                 ╻                     ╻                   ╻                   ╻                   ╻                   ╻                     ╻                   ╻                   ╻                   ╻                   ╻",
-        fontsize=7,
-        fontfamily="DejaVu Sans",
-    )
-    plt.text(-0.3, -3.2, "2010-\n2018")
-    plt.text(
-        1.7,
-        -2.8,
-        "2019       2020       2021       2022                      2023       2023       2023       2023",
-    )
-    plt.text(
-        1.8,
-        -3.2,
-        " T4           T4           T4           T4                          T1           T2           T3           T4",
-    )
 
     plt.text(-0.15, 1.5, "3.0", color="white")
     plt.text(1.85, 0.7, "1.7", color="white")

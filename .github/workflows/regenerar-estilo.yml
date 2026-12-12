@@ -1,16 +1,6 @@
 name: Regenerar estilo Banxico
 
 on:
-  push:
-    branches: [feat/banxico-figure-style]
-    paths:
-      - 'src/retobanxico/graficas/**'
-      - 'tests/**'
-      - 'environment.yml'
-      - 'pyproject.toml'
-      - '.github/scripts/**'
-      - '.github/workflows/bootstrap-runner.yml'
-      - '.github/workflows/regenerar-estilo.yml'
   workflow_dispatch:
 
 permissions:

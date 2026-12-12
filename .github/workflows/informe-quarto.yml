@@ -4,18 +4,23 @@ on:
     branches: [feat/banxico-figure-style]
     paths:
       - 'informes/2024/quarto/**'
+      - 'src/retobanxico/graficas/**'
+      - 'tests/**'
+      - 'environment.yml'
+      - 'pyproject.toml'
+      - '.github/scripts/**'
       - '.github/workflows/informe-quarto.yml'
   workflow_dispatch:
 permissions:
   contents: write
 concurrency:
   group: estilo-banxico-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   informe:
     if: github.repository == 'heri-espino/Reto-Banxico-2027' && github.ref == 'refs/heads/feat/banxico-figure-style'
     runs-on: [self-hosted, Windows, X64, reto-banxico]
-    timeout-minutes: 60
+    timeout-minutes: 120
     defaults:
       run:
         shell: powershell
@@ -55,6 +60,14 @@ jobs:
           & $env:RETO_CONDA_EXE run --prefix $env:RETO_CONDA_PREFIX python -m retobanxico.graficas.fuentes
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           ./informes/2024/quarto/instalar-poppins.ps1
+      - name: Verificar y regenerar catálogo antes de los informes
+        run: |
+          & $env:RETO_CONDA_EXE run --prefix $env:RETO_CONDA_PREFIX ruff check src tests
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $env:RETO_CONDA_EXE run --prefix $env:RETO_CONDA_PREFIX python -m unittest discover -s tests -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $env:RETO_CONDA_EXE run --prefix $env:RETO_CONDA_PREFIX python -m retobanxico.graficas
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Generar Word
         working-directory: informes/2024/quarto
         run: |
@@ -117,15 +130,17 @@ jobs:
             informes/2024/quarto/folio_2954713_entrega.docx
             informes/2024/quarto/folio_2954713_entrega.pdf
             informes/2024/quarto/qa/**
+            graficas/pdf/*.pdf
+            graficas/svg/*.svg
           if-no-files-found: warn
       - name: Versionar fuente y entregables
         run: |
-          git add -- informes/2024/quarto/folio_2954713.markdown informes/2024/quarto/folio_2954713.docx informes/2024/quarto/folio_2954713.pdf informes/2024/quarto/assets informes/2024/quarto/referencia.docx informes/2024/quarto/qa/resumen.json informes/2024/quarto/folio_2954713_entrega.docx informes/2024/quarto/folio_2954713_entrega.pdf informes/2024/quarto/referencia_entrega.docx informes/2024/quarto/qa/resumen_entrega.json
+          git add -- graficas/pdf graficas/svg informes/2024/quarto/folio_2954713.markdown informes/2024/quarto/folio_2954713.docx informes/2024/quarto/folio_2954713.pdf informes/2024/quarto/assets informes/2024/quarto/referencia.docx informes/2024/quarto/qa/resumen.json informes/2024/quarto/folio_2954713_entrega.docx informes/2024/quarto/folio_2954713_entrega.pdf informes/2024/quarto/referencia_entrega.docx informes/2024/quarto/qa/resumen_entrega.json
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           git diff --cached --quiet
           if ($LASTEXITCODE -eq 0) { exit 0 }
           if ($LASTEXITCODE -ne 1) { exit $LASTEXITCODE }
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publicar informe histórico: Markdown, Word y PDF con Quarto'
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publicar gráficas e informes editorial y entrega con Quarto'
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           git push origin HEAD:refs/heads/feat/banxico-figure-style
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

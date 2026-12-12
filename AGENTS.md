@@ -55,3 +55,5 @@ La decisión editorial posterior a Experiment001 es cuerpo Poppins 9 pt, notas 7
 Conservar dos ediciones del informe, editorial (9 pt, dos columnas) y entrega (12 pt, una columna, doble espacio, sin encabezados). Seleccionar con RETO_EDICION; ambas usan el mismo Markdown. No duplicar ni reescribir el contenido.
 
 En ambas ediciones las notas textuales se anclan al pie de página (no debajo del último párrafo). Mantener fuentes y notas de gráficas junto a sus figuras. Preservar notas nativas y revisar los resultados de `verificar_notas.py`.
+
+Para cambios de ejes usa `graficas/ejes.py`, conserva cortes reales y datos. El workflow `informe-quarto.yml` reconstruye figuras y ambas ediciones en orden; no ejecutar en paralelo el workflow manual de solo figuras.
