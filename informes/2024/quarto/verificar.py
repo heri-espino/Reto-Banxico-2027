@@ -36,8 +36,16 @@ with ZipFile(base.with_suffix(".docx")) as z:
     assert settings.find(w + "evenAndOddHeaders") is not None
     normal = next(s for s in styles.iter(w + "style") if s.get(w + "styleId") == "Normal")
     assert normal.find(f"{w}rPr/{w}rFonts").get(w + "ascii") == "Poppins"
-    assert normal.find(f"{w}rPr/{w}sz").get(w + "val") == "24"
+    assert normal.find(f"{w}rPr/{w}sz").get(w + "val") == "18"
     assert normal.find(f"{w}pPr/{w}spacing").get(w + "line") == "240"
+    assert settings.find(w + "autoHyphenation").get(w + "val") == "0"
+    assert normal.find(f"{w}pPr/{w}suppressAutoHyphens").get(w + "val") == "1"
+    assert normal.find(f"{w}pPr/{w}wordWrap").get(w + "val") == "0"
+    assert normal.find(f"{w}pPr/{w}jc").get(w + "val") == "both"
+    for style_id, size in (("FootnoteText", "15"), ("GraphNote", "15"), ("Caption", "16"), ("ImageCaption", "16")):
+        st = next(s for s in styles.iter(w + "style") if s.get(w + "styleId") == style_id)
+        assert st.find(f"{w}rPr/{w}sz").get(w + "val") == size, style_id
+    assert not list(root.iter(w + "softHyphen"))
     for sect in root.iter(w + "sectPr"):
         assert {h.get(w + "type") for h in sect.findall(w + "headerReference")} >= {"default", "even"}
         assert {h.get(w + "type") for h in sect.findall(w + "footerReference")} >= {"default", "even"}
@@ -57,8 +65,34 @@ with pymupdf.open(base.with_suffix(".pdf")) as pdf:
                       "page_number_x": bottom[0][0] if bottom else None})
         if idx < 8 or idx == len(pdf) - 1:
             p.get_pixmap(matrix=pymupdf.Matrix(1.4, 1.4), alpha=False).save(qa / f"pagina-{idx+1:02}.png")
-    summary = {"pdf_pages": len(pdf), "pdf_fonts": fonts, "pages": pages,
-               "docx_columns": 2, "docx_font": "Poppins", "docx_font_pt": 12,
+    spans = [s for page in pdf for b in page.get_text("dict")["blocks"]
+             for line in b.get("lines", []) for s in line["spans"]]
+    body = [s for s in spans if "En el transcurso" in s["text"]]
+    assert body and all(abs(s["size"] - 9) < .15 and "Poppins" in s["font"] for s in body), body
+    graph_notes = [s for s in spans if "Fuente: Elaboración" in s["text"]]
+    assert graph_notes and all(abs(s["size"] - 7.5) < .15 for s in graph_notes), graph_notes[:3]
+    footnotes = [s for s in spans if "Fondo Monetario Internacional (2023a)" in s["text"]]
+    assert footnotes and all(abs(s["size"] - 7.5) < .15 for s in footnotes), footnotes
+    import re
+    manuscript = base.with_suffix(".markdown").read_text(encoding="utf-8").casefold()
+    vocabulary = set(re.findall(r"[^\W\d_]+", manuscript))
+    possible = []
+    for idx, page in enumerate(pdf):
+        for block in page.get_text("dict")["blocks"]:
+            lines = block.get("lines", [])
+            for left, right in zip(lines, lines[1:]):
+                t1 = "".join(s["text"] for s in left["spans"]).strip()
+                t2 = "".join(s["text"] for s in right["spans"]).strip()
+                m1 = re.search(r"([^\W\d_]+)[-\u00ad\u2010]$", t1)
+                m2 = re.match(r"([^\W\d_]+)", t2)
+                if m1 and m2:
+                    a, b = m1.group(1).casefold(), m2.group(1).casefold()
+                    if a + b in vocabulary and a + "-" + b not in manuscript:
+                        possible.append({"page": idx + 1, "word": a + b})
+    print("Posibles particiones automáticas:", possible)
+    assert not possible, possible
+    summary = {"pdf_measured_body_pt": body[0]["size"], "pdf_measured_graph_note_pt": graph_notes[0]["size"], "pdf_measured_footnote_pt": footnotes[0]["size"], "possible_hyphenated_words": possible, "pdf_pages": len(pdf), "pdf_fonts": fonts, "pages": pages,
+               "docx_columns": 2, "docx_font": "Poppins", "docx_font_pt": 9, "note_font_pt": 7.5, "caption_font_pt": 8, "auto_hyphenation": False,
                "footnotes": 53, "svg_minimum": 63,
                "bytes": {ext: base.with_suffix(ext).stat().st_size for ext in (".markdown", ".docx", ".pdf")}}
     (qa / "resumen.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

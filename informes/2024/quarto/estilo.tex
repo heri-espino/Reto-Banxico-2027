@@ -28,6 +28,21 @@
 \titlespacing*{\section}{0pt}{0pt}{7pt}
 \titlespacing*{\subsection}{0pt}{9pt}{5pt}
 % Solo secciones de primer nivel; el título y la primera sección comparten página.
-\DeclareCaptionFont{banxico}{\color{BanxicoBlue}\fontsize{9.5}{12}\selectfont}
+\DeclareCaptionFont{banxico}{\color{BanxicoBlue}\fontsize{8bp}{10bp}\selectfont}
 \captionsetup{font=banxico,labelfont=bf,textfont=bf,justification=centering,singlelinecheck=false,skip=4pt}
-\newenvironment{graphnote}{\par\begingroup\fontsize{9}{12}\selectfont\setlength{\parskip}{2pt}\setlength{\parindent}{0pt}}{\par\endgroup\smallskip}
+\newenvironment{graphnote}{\par\begingroup\fontsize{7.5bp}{9.5bp}\selectfont\setlength{\parskip}{2pt}\setlength{\parindent}{0pt}}{\par\endgroup\smallskip}
+
+% article solo admite 10, 11, 12 pt; cuerpo efectivo de 9 bp.
+\makeatletter
+\AddToHook{begindocument/end}{%
+  \let\retooriginalnormalsize\normalsize
+  \renewcommand{\normalsize}{\retooriginalnormalsize\@setfontsize\normalsize{9bp}{10.875bp}}%
+  \let\retooriginalfootnotesize\footnotesize
+  \renewcommand{\footnotesize}{\retooriginalfootnotesize\@setfontsize\footnotesize{7.5bp}{9.5bp}}%
+  \normalsize
+  \hyphenpenalty=10000\relax
+  \exhyphenpenalty=10000\relax
+  \tolerance=3000\relax
+  \emergencystretch=3em\relax
+}
+\makeatother

@@ -8,7 +8,7 @@ from docx.oxml.ns import qn
 from docx.shared import Inches, Pt
 from docx.text.paragraph import Paragraph
 
-from preparar import HERE, COLUMN, FONT, layout
+from preparar import HERE, COLUMN, FONT, BODY_PT, NOTE_PT, CAPTION_PT, layout, whole_words
 
 FILE = HERE / "folio_2954713.docx"
 
@@ -20,6 +20,7 @@ def normalize():
         p = Paragraph(node, doc)
         name = p.style.name if p.style is not None else "Normal"
         pf = p.paragraph_format
+        whole_words(node.get_or_add_pPr())
         if name == "Heading 1":
             pf.page_break_before = not first
             first = False
@@ -79,13 +80,46 @@ def normalize():
                             del rf.attrib[key]
                     for key in ("ascii", "hAnsi", "eastAsia", "cs"):
                         rf.set(w + key, FONT)
+                if info.filename in ("word/document.xml", "word/footnotes.xml"):
+                    for soft in list(root.iter(w + "softHyphen")):
+                        soft.getparent().remove(soft)
+                    for t in root.iter(w + "t"):
+                        if t.text:
+                            t.text = t.text.replace("\u00ad", "")
+                    for para in root.iter(w + "p"):
+                        ppr = para.find(w + "pPr")
+                        ps = ppr.find(w + "pStyle") if ppr is not None else None
+                        style_id = ps.get(w + "val", "") if ps is not None else ""
+                        size_pt = (NOTE_PT if info.filename == "word/footnotes.xml" or style_id == "GraphNote"
+                                   else CAPTION_PT if style_id in ("Caption", "ImageCaption", "TableCaption")
+                                   else BODY_PT if style_id in ("", "Normal", "BodyText", "FirstParagraph") else None)
+                        if size_pt is not None:
+                            for run in para.findall(w + "r"):
+                                rpr = run.find(w + "rPr")
+                                if rpr is not None:
+                                    for tag in ("sz", "szCs"):
+                                        sz = rpr.find(w + tag)
+                                        if sz is not None:
+                                            sz.set(w + "val", str(int(2 * size_pt)))
+                        if info.filename == "word/footnotes.xml":
+                            if ppr is None:
+                                ppr = etree.Element(w + "pPr")
+                                para.insert(0, ppr)
+                            for tag in ("suppressAutoHyphens", "wordWrap"):
+                                prev = ppr.find(w + tag)
+                                if prev is not None:
+                                    ppr.remove(prev)
+                            if ps is None:
+                                ps = etree.Element(w + "pStyle")
+                                ppr.insert(0, ps)
+                            ps.set(w + "val", "FootnoteText")
                 if info.filename == "word/styles.xml":
                     defaults = root.find(w + "docDefaults")
                     if defaults is not None:
                         for size in defaults.iter(w + "sz"):
-                            size.set(w + "val", "24")
+                            size.set(w + "val", str(int(2 * BODY_PT)))
                         for size in defaults.iter(w + "szCs"):
-                            size.set(w + "val", "24")
+                            size.set(w + "val", str(int(2 * BODY_PT)))
                 data = etree.tostring(root, encoding="UTF-8", xml_declaration=True, standalone=True)
             out.writestr(info, data)
     tmp.replace(FILE)

@@ -16,3 +16,7 @@ El workflow dedicado usa el runner Windows reto-banxico y guarda los 12 document
 
 ## Interpretación y siguiente paso
 Priorizar legibilidad a escala de impresión y la jerarquía de notas/cuerpo antes que minimizar páginas. Hipótesis previa: 10–11 pt ofrece mejor compromiso; 6–8 pt probablemente resulta demasiado pequeño. Elegir tras revisar las muestras, no cambiar automáticamente el documento base. Esta variante editorial no sustituye las reglas oficiales (2026: 12 pt y doble espacio); para la edición 2027 comprobar las bases y plantilla. El render nativo de Word puede diferir del PDF y requiere revisión independiente.
+
+## Resultado y decisión
+
+Se compilaron las seis variantes; el equipo seleccionó 9 pt (21 páginas en el experimento previo a reducir notas y desactivar guiones). Para reproducir el experimento original, usar un worktree del commit `bd8fcb3ada6822943530ac4af8e3501ae331dd19` y ejecutar el comando anterior allí; el script depende de la plantilla histórica de 12 pt. No sobrescribir los resultados de referencia con la nueva plantilla.

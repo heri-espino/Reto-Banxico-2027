@@ -15,6 +15,9 @@ from retobanxico.graficas.fuentes import instalar
 
 HERE = Path(__file__).resolve().parent
 FONT = "Poppins"
+BODY_PT = 9
+NOTE_PT = 7.5
+CAPTION_PT = 8
 BLUE = RGBColor.from_string("1B2E49")
 MARGIN = 0.70
 GAP = 0.35
@@ -89,6 +92,19 @@ def header_footer(section, odd):
         p.add_run("\t" + FOOTER)
 
 
+def whole_words(ppr):
+    """No dividir palabras por guiones automáticos ni por caracteres."""
+    for tag, value, successors in (
+        ("suppressAutoHyphens", "1", ("kinsoku", "wordWrap", "overflowPunct", "topLinePunct", "autoSpaceDE", "autoSpaceDN", "bidi", "adjustRightInd", "snapToGrid", "spacing", "ind", "contextualSpacing", "mirrorIndents", "suppressOverlap", "jc", "textDirection", "textAlignment", "textboxTightWrap", "outlineLvl", "divId", "cnfStyle", "rPr", "sectPr", "pPrChange")),
+        ("wordWrap", "0", ("overflowPunct", "topLinePunct", "autoSpaceDE", "autoSpaceDN", "bidi", "adjustRightInd", "snapToGrid", "spacing", "ind", "contextualSpacing", "mirrorIndents", "suppressOverlap", "jc", "textDirection", "textAlignment", "textboxTightWrap", "outlineLvl", "divId", "cnfStyle", "rPr", "sectPr", "pPrChange")),
+    ):
+        node = ppr.find(qn("w:" + tag))
+        if node is None:
+            node = OxmlElement("w:" + tag)
+            ppr.insert_element_before(node, *("w:" + name for name in successors))
+        node.set(qn("w:val"), value)
+
+
 def layout(doc):
     """Aplicar estilos y secciones a la referencia y al DOCX real."""
     for style in doc.styles:
@@ -100,7 +116,7 @@ def layout(doc):
         style = doc.styles[name]
         if name != "Normal":
             style.base_style = doc.styles["Normal"]
-        set_font(style, 12, color=RGBColor(0, 0, 0))
+        set_font(style, BODY_PT, color=RGBColor(0, 0, 0))
         pf = style.paragraph_format
         pf.line_spacing = 1
         pf.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
@@ -126,11 +142,11 @@ def layout(doc):
     for name, size, bold, align, color in (
         ("Title", 18, True, WD_ALIGN_PARAGRAPH.CENTER, BLUE),
         ("Subtitle", 11, False, WD_ALIGN_PARAGRAPH.CENTER, BLUE),
-        ("Caption", 9.5, True, WD_ALIGN_PARAGRAPH.CENTER, BLUE),
-        ("Image Caption", 9.5, True, WD_ALIGN_PARAGRAPH.CENTER, BLUE),
-        ("Table Caption", 9.5, True, WD_ALIGN_PARAGRAPH.CENTER, BLUE),
-        ("Graph Note", 9, False, WD_ALIGN_PARAGRAPH.JUSTIFY, RGBColor(0, 0, 0)),
-        ("Footnote Text", 9, False, WD_ALIGN_PARAGRAPH.JUSTIFY, RGBColor(0, 0, 0)),
+        ("Caption", CAPTION_PT, True, WD_ALIGN_PARAGRAPH.CENTER, BLUE),
+        ("Image Caption", CAPTION_PT, True, WD_ALIGN_PARAGRAPH.CENTER, BLUE),
+        ("Table Caption", CAPTION_PT, True, WD_ALIGN_PARAGRAPH.CENTER, BLUE),
+        ("Graph Note", NOTE_PT, False, WD_ALIGN_PARAGRAPH.JUSTIFY, RGBColor(0, 0, 0)),
+        ("Footnote Text", NOTE_PT, False, WD_ALIGN_PARAGRAPH.JUSTIFY, RGBColor(0, 0, 0)),
         ("Header", 9, True, WD_ALIGN_PARAGRAPH.LEFT, BLUE),
         ("Footer", 9, True, WD_ALIGN_PARAGRAPH.LEFT, BLUE),
     ):
@@ -149,6 +165,20 @@ def layout(doc):
         pf.keep_together = name in ("Caption", "Image Caption", "Table Caption")
         pf.keep_with_next = name in ("Caption", "Image Caption", "Table Caption", "Title", "Subtitle")
 
+    for style in doc.styles:
+        if style.type == WD_STYLE_TYPE.PARAGRAPH:
+            whole_words(style.element.get_or_add_pPr())
+    settings = doc.settings.element
+    auto = settings.find(qn("w:autoHyphenation"))
+    if auto is None:
+        auto = OxmlElement("w:autoHyphenation")
+        settings.insert_element_before(
+            auto, "w:consecutiveHyphenLimit", "w:hyphenationZone",
+            "w:doNotHyphenateCaps", "w:showEnvelope", "w:summaryLength",
+            "w:clickAndTypeStyle", "w:defaultTableStyle", "w:evenAndOddHeaders",
+            "w:compat", "w:docVars", "w:rsids", "w:themeFontLang"
+        )
+    auto.set(qn("w:val"), "0")
     doc.settings.odd_and_even_pages_header_footer = True
     for section in doc.sections:
         section.page_width, section.page_height = Inches(8.5), Inches(11)
@@ -184,6 +214,8 @@ def prepare(fmt):
     source = (HERE / "folio_2954713.markdown").read_text(encoding="utf-8")
     if fmt == "pdf":
         source = re.sub(r"graficas/svg/([^)\s]+)\.svg", r"graficas/pdf/\1.pdf", source)
+    # Eliminar únicamente guiones blandos opcionales; conservar guiones léxicos.
+    source = source.replace("\u00ad", "")
     # Los paneles múltiples se apilan para que los ejes se lean dentro de una columna.
     source = source.replace("layout-ncol=2", "layout-ncol=1")
     source = source.replace("width=82%", "width=100%").replace("width=95%", "width=100%")

@@ -43,6 +43,7 @@ format:
     documentclass: article
     classoption: [twocolumn, twoside]
     papersize: letter
+    # Clase base; estilo.tex fija el cuerpo efectivo a 9 bp.
     fontsize: 12pt
     geometry:
       - inner=0.70in
